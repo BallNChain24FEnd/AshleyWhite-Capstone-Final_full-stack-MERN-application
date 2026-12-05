@@ -18,6 +18,9 @@ import {
     authorizeChallengeOwner
 } from "../middleware/challengeAuth.js";
 
+// Import nested fashion entry routes
+import fashionEntryRoutes from "./fashionEntryRoutes.js";
+
 // Initialize the router
 const router = Router();
 
@@ -29,6 +32,12 @@ router.post("/", createChallenge);
 
 // Retrieve the authenticated user's challenges
 router.get("/", getChallenges);
+
+// Mount nested fashion entry routes
+router.use(
+    "/:challengeId/entries",
+    fashionEntryRoutes
+);
 
 // Retrieve an individual owned challenge
 router.get(

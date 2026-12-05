@@ -3,6 +3,7 @@ import { isObjectIdOrHexString } from "mongoose";
 
 // Import the Challenge model
 import Challenge from "../models/Challenge.js";
+import FashionEntry from "../models/FashionEntry.js";
 
 // Retrieve valid categories and fashion classifications
 const validCategories =
@@ -302,7 +303,24 @@ export const updateChallenge = async (req, res) => {
                 });
             }
 
-            updates.fashionType = body.fashionType;
+            // Prevent incompatible classification changes
+            if (body.fashionType !== "All Fashion") {
+                const incompatibleEntry = await FashionEntry.exists({
+                    challenge: id,
+                    fashionType: {
+                        $ne: body.fashionType
+                    }
+                });
+
+                if (incompatibleEntry) {
+                    return res.status(400).json({
+                        message:
+                            "Existing fashion entries are incompatible with the requested fashion type."
+                    });
+                }
+            }
+
+updates.fashionType = body.fashionType;
         }
 
         // Update only an owned challenge that remains a draft
@@ -382,6 +400,18 @@ export const deleteChallenge = async (req, res) => {
         if (challenge.status !== "Draft") {
             return res.status(400).json({
                 message: "Only draft challenges can be deleted."
+            });
+        }
+
+        // Prevent deletion while associated entries exist
+        const existingEntry = await FashionEntry.exists({
+            challenge: id
+        });
+
+        if (existingEntry) {
+            return res.status(409).json({
+                message:
+                    "Delete the associated fashion entries before deleting this challenge."
             });
         }
 

@@ -21,7 +21,7 @@ export const authorizeChallengeOwner = async (
             });
         }
 
-        // Support individual and future nested challenge routes
+        // Support individual and nested challenge routes
         const challengeId =
             req.params.challengeId || req.params.id;
 
@@ -32,10 +32,10 @@ export const authorizeChallengeOwner = async (
             });
         }
 
-        // Retrieve challenge ownership information
+        // Retrieve ownership, status and fashion classification
         const challenge = await Challenge.findById(
             challengeId
-        ).select("owner status");
+        ).select("owner status fashionType");
 
         // Verify that the challenge exists
         if (!challenge) {
