@@ -1,59 +1,46 @@
-// Configure environment variables
 import "dotenv/config";
-
-// Import Express
 import express from "express";
-
-// Import Cross-Origin Resource Sharing
 import cors from "cors";
 
-// Import MongoDB connection
 import connectDB from "./config/db.js";
 
-// Import application routes
 import userRoutes from "./routes/userRoutes.js";
 import challengeRoutes from "./routes/challengeRoutes.js";
+import competitionRoutes from "./routes/competitionRoutes.js";
 
-// Initialize Express
 const app = express();
-
-// Configure the server port
 const PORT = process.env.PORT || 3025;
 
-// Configure allowed frontend origins
-const corsOptions = {
-    origin: process.env.ORIGIN || "http://localhost:5173"
-};
-
 // Configure middleware
-app.use(cors(corsOptions));
+app.use(cors({
+    origin: process.env.ORIGIN || "http://localhost:5173"
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Welcome endpoint
+// Welcome route
 app.get("/", (req, res) => {
     res.status(200).json({
-        message:
-            "Welcome to Couture Culture: The Global Fashion Experience",
-        status: "API is running successfully"
+        message: "Welcome to the Couture Culture API!",
+        status: "success"
     });
 });
 
-// Health check endpoint
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
-        application: "Couture Culture",
-        status: "OK"
+        message: "Couture Culture API is healthy.",
+        status: "success"
     });
 });
 
-// Mount user authentication routes
+// API routes
 app.use("/api/users", userRoutes);
-
-// Mount private fashion challenge routes
 app.use("/api/challenges", challengeRoutes);
+app.use("/api/competitions", competitionRoutes);
 
-// Handle undefined routes
+// Handle invalid routes
 app.use((req, res) => {
     res.status(404).json({
         message: "Route not found."
@@ -66,9 +53,7 @@ const startServer = async () => {
 
     app.listen(PORT, () => {
         console.log("Couture Culture API is running!");
-        console.log(
-            `Server running on http://localhost:${PORT}`
-        );
+        console.log(`Server running on http://localhost:${PORT}`);
     });
 };
 
