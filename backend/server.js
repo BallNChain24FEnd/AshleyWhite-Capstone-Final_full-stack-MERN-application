@@ -8,6 +8,9 @@ import cors from "cors";
 // Import MongoDB configuration
 import connectDB from "./config/db.js";
 
+// Import routes
+import userRoutes from "./routes/userRoutes.js";
+
 // Initialize Express
 const app = express();
 
@@ -39,6 +42,9 @@ app.get("/api/health", (req, res) => {
         status: "OK"
     });
 });
+
+// User registration routes
+app.use("/api/users", userRoutes);
 
 // Handle undefined routes
 app.use((req, res) => {
