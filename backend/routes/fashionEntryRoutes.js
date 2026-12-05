@@ -10,16 +10,36 @@ import {
 
 import { authorizeChallengeOwner } from "../middleware/challengeAuth.js";
 
+import {
+    authorizeFashionEntry,
+    draftChallengeOnly,
+    editableEntryOnly
+} from "../middleware/fashionEntryAuth.js";
+
 const router = Router({ mergeParams: true });
 
-// Require ownership of the parent challenge
+// Verify parent challenge ownership
 router.use(authorizeChallengeOwner);
 
 // FashionEntry CRUD routes
-router.post("/", createFashionEntry);
+router.post("/", draftChallengeOnly, createFashionEntry);
 router.get("/", getFashionEntries);
-router.get("/:entryId", getFashionEntryById);
-router.put("/:entryId", updateFashionEntry);
-router.delete("/:entryId", deleteFashionEntry);
+router.get("/:entryId", authorizeFashionEntry, getFashionEntryById);
+
+router.put(
+    "/:entryId",
+    draftChallengeOnly,
+    authorizeFashionEntry,
+    editableEntryOnly,
+    updateFashionEntry
+);
+
+router.delete(
+    "/:entryId",
+    draftChallengeOnly,
+    authorizeFashionEntry,
+    editableEntryOnly,
+    deleteFashionEntry
+);
 
 export default router;

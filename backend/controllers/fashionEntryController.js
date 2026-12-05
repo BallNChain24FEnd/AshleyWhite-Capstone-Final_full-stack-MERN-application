@@ -1,5 +1,3 @@
-// Import Mongoose and FashionEntry model
-import { isObjectIdOrHexString } from "mongoose";
 import FashionEntry from "../models/FashionEntry.js";
 
 // Permitted fashion classifications and featured brands
@@ -29,17 +27,15 @@ const allowedUpdateFields = [
     "imageUrl"
 ];
 
-// Check classification compatibility
-const isCompatibleFashionType = (parentType, entryType) => {
-    return parentType === "All Fashion" || parentType === entryType;
-};
-
-// Validate non-empty strings
+// Reusable validation helpers
 const isValidString = (value) => {
     return typeof value === "string" && value.trim().length > 0;
 };
 
-// Handle controller errors
+const isCompatibleFashionType = (parentType, entryType) => {
+    return parentType === "All Fashion" || parentType === entryType;
+};
+
 const handleError = (res, error, message) => {
     if (error.name === "ValidationError") {
         return res.status(400).json({
@@ -59,12 +55,6 @@ export const createFashionEntry = async (req, res) => {
         const challenge = req.challenge;
         const { title, description, brandSlug, fashionType, imageUrl } =
             req.body || {};
-
-        if (challenge.status !== "Draft") {
-            return res.status(400).json({
-                message: "Fashion entries can only be added to draft challenges."
-            });
-        }
 
         if (![title, description, brandSlug, fashionType, imageUrl].every(isValidString)) {
             return res.status(400).json({
@@ -111,7 +101,7 @@ export const createFashionEntry = async (req, res) => {
     }
 };
 
-// READ all fashion entries within a challenge
+// READ all fashion entries
 export const getFashionEntries = async (req, res) => {
     try {
         const { fashionType, brandSlug } = req.query;
@@ -148,59 +138,20 @@ export const getFashionEntries = async (req, res) => {
     }
 };
 
-// READ an individual fashion entry
-export const getFashionEntryById = async (req, res) => {
-    try {
-        const { entryId } = req.params;
+// READ an individual authorized entry
+export const getFashionEntryById = (req, res) => {
+    const fashionEntry = req.fashionEntry.toObject();
+    delete fashionEntry.__v;
 
-        if (!isObjectIdOrHexString(entryId)) {
-            return res.status(400).json({ message: "Invalid fashion entry ID." });
-        }
-
-        const fashionEntry = await FashionEntry.findOne({
-            _id: entryId,
-            challenge: req.challenge._id
-        }).select(entryFields);
-
-        if (!fashionEntry) {
-            return res.status(404).json({ message: "Fashion entry not found." });
-        }
-
-        return res.status(200).json(fashionEntry);
-    } catch (error) {
-        return handleError(res, error, "Unable to retrieve fashion entry.");
-    }
+    return res.status(200).json(fashionEntry);
 };
 
-// UPDATE a fashion entry
+// UPDATE an authorized fashion entry
 export const updateFashionEntry = async (req, res) => {
     try {
-        const { entryId } = req.params;
         const challenge = req.challenge;
+        const fashionEntry = req.fashionEntry;
         const body = req.body;
-
-        if (!isObjectIdOrHexString(entryId)) {
-            return res.status(400).json({ message: "Invalid fashion entry ID." });
-        }
-
-        if (challenge.status !== "Draft") {
-            return res.status(400).json({
-                message: "Fashion entries can only be updated within draft challenges."
-            });
-        }
-
-        const filter = { _id: entryId, challenge: challenge._id };
-        const fashionEntry = await FashionEntry.findOne(filter);
-
-        if (!fashionEntry) {
-            return res.status(404).json({ message: "Fashion entry not found." });
-        }
-
-        if (fashionEntry.status === "Published") {
-            return res.status(400).json({
-                message: "Published fashion entries cannot be updated."
-            });
-        }
 
         if (!body || typeof body !== "object" || Array.isArray(body) ||
             !Object.keys(body).length) {
@@ -252,7 +203,11 @@ export const updateFashionEntry = async (req, res) => {
         }
 
         const updatedFashionEntry = await FashionEntry.findOneAndUpdate(
-            { ...filter, status: { $in: ["Draft", "Ready"] } },
+            {
+                _id: fashionEntry._id,
+                challenge: challenge._id,
+                status: { $in: ["Draft", "Ready"] }
+            },
             { $set: updates },
             { returnDocument: "after", runValidators: true }
         ).select(entryFields);
@@ -272,37 +227,12 @@ export const updateFashionEntry = async (req, res) => {
     }
 };
 
-// DELETE a fashion entry
+// DELETE an authorized fashion entry
 export const deleteFashionEntry = async (req, res) => {
     try {
-        const { entryId } = req.params;
-        const challenge = req.challenge;
-
-        if (!isObjectIdOrHexString(entryId)) {
-            return res.status(400).json({ message: "Invalid fashion entry ID." });
-        }
-
-        if (challenge.status !== "Draft") {
-            return res.status(400).json({
-                message: "Fashion entries can only be deleted within draft challenges."
-            });
-        }
-
-        const filter = { _id: entryId, challenge: challenge._id };
-        const fashionEntry = await FashionEntry.findOne(filter);
-
-        if (!fashionEntry) {
-            return res.status(404).json({ message: "Fashion entry not found." });
-        }
-
-        if (fashionEntry.status === "Published") {
-            return res.status(400).json({
-                message: "Published fashion entries cannot be deleted."
-            });
-        }
-
         const deletedFashionEntry = await FashionEntry.findOneAndDelete({
-            ...filter,
+            _id: req.fashionEntry._id,
+            challenge: req.challenge._id,
             status: { $in: ["Draft", "Ready"] }
         });
 
