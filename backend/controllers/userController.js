@@ -176,3 +176,29 @@ export const loginUser = async (req, res) => {
         });
     }
 };
+
+// Retrieve the authenticated user's profile
+export const getCurrentUser = async (req, res) => {
+    try {
+        // Find the authenticated user
+        const user = await User.findById(req.user._id)
+            .select("username email createdAt updatedAt");
+
+        // Verify that the user still exists
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found."
+            });
+        }
+
+        // Return the authenticated user's profile
+        return res.status(200).json(user);
+    } catch (error) {
+        // Handle unexpected profile errors
+        console.error("Profile error:", error.name);
+
+        return res.status(500).json({
+            message: "Unable to retrieve user profile."
+        });
+    }
+};
