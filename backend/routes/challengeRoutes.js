@@ -5,7 +5,9 @@ import { Router } from "express";
 import {
     createChallenge,
     getChallenges,
-    getChallengeById
+    getChallengeById,
+    updateChallenge,
+    deleteChallenge
 } from "../controllers/challengeController.js";
 
 // Import JWT authentication middleware
@@ -25,6 +27,12 @@ router.get("/", getChallenges);
 
 // Retrieve an individual owned challenge
 router.get("/:id", getChallengeById);
+
+// Update an owned draft challenge
+router.put("/:id", updateChallenge);
+
+// Delete an owned draft challenge
+router.delete("/:id", deleteChallenge);
 
 // Export the router
 export default router;
