@@ -13,6 +13,11 @@ import {
 // Import JWT authentication middleware
 import { authMiddleware } from "../middleware/auth.js";
 
+// Import challenge ownership middleware
+import {
+    authorizeChallengeOwner
+} from "../middleware/challengeAuth.js";
+
 // Initialize the router
 const router = Router();
 
@@ -26,13 +31,25 @@ router.post("/", createChallenge);
 router.get("/", getChallenges);
 
 // Retrieve an individual owned challenge
-router.get("/:id", getChallengeById);
+router.get(
+    "/:id",
+    authorizeChallengeOwner,
+    getChallengeById
+);
 
 // Update an owned draft challenge
-router.put("/:id", updateChallenge);
+router.put(
+    "/:id",
+    authorizeChallengeOwner,
+    updateChallenge
+);
 
 // Delete an owned draft challenge
-router.delete("/:id", deleteChallenge);
+router.delete(
+    "/:id",
+    authorizeChallengeOwner,
+    deleteChallenge
+);
 
 // Export the router
 export default router;
