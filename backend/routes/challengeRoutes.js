@@ -1,0 +1,30 @@
+// Import Express Router
+import { Router } from "express";
+
+// Import challenge controllers
+import {
+    createChallenge,
+    getChallenges,
+    getChallengeById
+} from "../controllers/challengeController.js";
+
+// Import JWT authentication middleware
+import { authMiddleware } from "../middleware/auth.js";
+
+// Initialize the router
+const router = Router();
+
+// Require authentication for all private challenge routes
+router.use(authMiddleware);
+
+// Create a new challenge
+router.post("/", createChallenge);
+
+// Retrieve the authenticated user's challenges
+router.get("/", getChallenges);
+
+// Retrieve an individual owned challenge
+router.get("/:id", getChallengeById);
+
+// Export the router
+export default router;

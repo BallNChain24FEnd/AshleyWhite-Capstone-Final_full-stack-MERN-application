@@ -1,41 +1,45 @@
 // Configure environment variables
 import "dotenv/config";
 
-// Import dependencies
+// Import Express
 import express from "express";
+
+// Import Cross-Origin Resource Sharing
 import cors from "cors";
 
-// Import MongoDB configuration
+// Import MongoDB connection
 import connectDB from "./config/db.js";
 
-// Import routes
+// Import application routes
 import userRoutes from "./routes/userRoutes.js";
+import challengeRoutes from "./routes/challengeRoutes.js";
 
 // Initialize Express
 const app = express();
 
-// Configure server port
+// Configure the server port
 const PORT = process.env.PORT || 3025;
 
-// Configure Cross-Origin Resource Sharing
+// Configure allowed frontend origins
 const corsOptions = {
     origin: process.env.ORIGIN || "http://localhost:5173"
 };
 
-// Global middleware
+// Configure middleware
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Welcome route
+// Welcome endpoint
 app.get("/", (req, res) => {
     res.status(200).json({
-        message: "Welcome to Couture Culture: The Global Fashion Experience",
+        message:
+            "Welcome to Couture Culture: The Global Fashion Experience",
         status: "API is running successfully"
     });
 });
 
-// API health check
+// Health check endpoint
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         application: "Couture Culture",
@@ -43,8 +47,11 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// User registration routes
+// Mount user authentication routes
 app.use("/api/users", userRoutes);
+
+// Mount private fashion challenge routes
+app.use("/api/challenges", challengeRoutes);
 
 // Handle undefined routes
 app.use((req, res) => {
@@ -53,13 +60,15 @@ app.use((req, res) => {
     });
 });
 
-// Connect to MongoDB before starting the server
+// Connect to MongoDB and start the server
 const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
         console.log("Couture Culture API is running!");
-        console.log(`Server running on http://localhost:${PORT}`);
+        console.log(
+            `Server running on http://localhost:${PORT}`
+        );
     });
 };
 
