@@ -1,14 +1,18 @@
 // Import Express Router
 import { Router } from "express";
 
-// Import the registration controller
-import { registerUser } from "../controllers/userController.js";
+// Import user controllers
+import {
+    registerUser,
+    loginUser
+} from "../controllers/userController.js";
 
 // Initialize the router
 const router = Router();
 
-// Public user registration route
+// Public authentication routes
 router.post("/register", registerUser);
+router.post("/login", loginUser);
 
 // Export the router
 export default router;

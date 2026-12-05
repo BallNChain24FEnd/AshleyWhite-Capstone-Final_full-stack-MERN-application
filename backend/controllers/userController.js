@@ -1,6 +1,9 @@
 // Import the User model
 import User from "../models/User.js";
 
+// Import the JWT generation utility
+import { signToken } from "../middleware/auth.js";
+
 // Register a new user
 export const registerUser = async (req, res) => {
     try {
@@ -99,6 +102,77 @@ export const registerUser = async (req, res) => {
 
         return res.status(500).json({
             message: "Unable to register user."
+        });
+    }
+};
+
+// Authenticate an existing user
+export const loginUser = async (req, res) => {
+    try {
+        // Extract login credentials
+        const { email, password } = req.body || {};
+
+        // Validate required login fields
+        if (
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !email.trim() ||
+            !password
+        ) {
+            return res.status(400).json({
+                message: "Email and password are required."
+            });
+        }
+
+        // Prevent bcrypt password truncation
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        // Find the user and retrieve the password hash
+        const user = await User.findOne({
+            email: email.trim().toLowerCase()
+        }).select("+password");
+
+        // Reject an unregistered email address
+        if (!user) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        // Compare the submitted password with the stored hash
+        const correctPassword =
+            await user.isCorrectPassword(password);
+
+        // Reject an incorrect password
+        if (!correctPassword) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        // Generate a signed JWT
+        const token = signToken(user);
+
+        // Return the token and safe user information
+        return res.status(200).json({
+            message: "Login successful.",
+            token,
+            user: {
+                _id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        });
+    } catch (error) {
+        // Handle unexpected login errors
+        console.error("Login error:", error.name);
+
+        return res.status(500).json({
+            message: "Unable to log in."
         });
     }
 };
