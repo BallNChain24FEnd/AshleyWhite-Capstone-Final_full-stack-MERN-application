@@ -1,30 +1,25 @@
-// Import Express Router
 import { Router } from "express";
 
-// Import fashion entry controllers
 import {
     createFashionEntry,
-    getFashionEntries
+    getFashionEntries,
+    getFashionEntryById,
+    updateFashionEntry,
+    deleteFashionEntry
 } from "../controllers/fashionEntryController.js";
 
-// Import challenge ownership middleware
-import {
-    authorizeChallengeOwner
-} from "../middleware/challengeAuth.js";
+import { authorizeChallengeOwner } from "../middleware/challengeAuth.js";
 
-// Preserve parameters from the parent router
-const router = Router({
-    mergeParams: true
-});
+const router = Router({ mergeParams: true });
 
 // Require ownership of the parent challenge
 router.use(authorizeChallengeOwner);
 
-// Create a fashion entry
+// FashionEntry CRUD routes
 router.post("/", createFashionEntry);
-
-// Retrieve fashion entries for the parent challenge
 router.get("/", getFashionEntries);
+router.get("/:entryId", getFashionEntryById);
+router.put("/:entryId", updateFashionEntry);
+router.delete("/:entryId", deleteFashionEntry);
 
-// Export the router
 export default router;
