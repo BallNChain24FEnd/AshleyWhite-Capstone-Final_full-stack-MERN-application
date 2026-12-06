@@ -7,6 +7,7 @@ import {
     closeCompetition
 } from "../controllers/competitionController.js";
 
+import { castVote } from "../controllers/votingController.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { authorizeChallengeOwner } from "../middleware/challengeAuth.js";
 
@@ -15,6 +16,9 @@ const router = Router();
 // Public competition routes
 router.get("/", getCompetitions);
 router.get("/:id", getCompetitionById);
+
+// Authenticated voting route
+router.post("/:id/vote", authMiddleware, castVote);
 
 // Protected competition management routes
 router.patch(
