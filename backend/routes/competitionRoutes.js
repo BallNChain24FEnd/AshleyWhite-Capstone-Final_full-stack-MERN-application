@@ -8,6 +8,8 @@ import {
 } from "../controllers/competitionController.js";
 
 import { castVote } from "../controllers/votingController.js";
+import { getCompetitionResults } from "../controllers/resultsController.js";
+
 import { authMiddleware } from "../middleware/auth.js";
 import { authorizeChallengeOwner } from "../middleware/challengeAuth.js";
 
@@ -16,6 +18,7 @@ const router = Router();
 // Public competition routes
 router.get("/", getCompetitions);
 router.get("/:id", getCompetitionById);
+router.get("/:id/results", getCompetitionResults);
 
 // Authenticated voting route
 router.post("/:id/vote", authMiddleware, castVote);
