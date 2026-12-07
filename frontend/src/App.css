@@ -1,59 +1,93 @@
+/* keep our application layouts full height */
+.site-layout,
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 /* center our welcome section */
 .app {
-    min-height: 100vh;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
-    background-color: #0d0d0d;
+    padding: var(--space-lg);
+    background-color: var(--color-black);
 }
 
 /* create our welcome container */
 .welcome {
     width: 100%;
     max-width: 800px;
-    padding: 3rem 1.5rem;
+    padding: var(--space-xl) var(--space-md);
     text-align: center;
-    border: 2px solid #d4b483;
+    border: 2px solid var(--color-gold);
 }
 
 /* style our introductory text */
 .eyebrow {
-    color: #d4b483;
-    font-size: 0.85rem;
+    color: var(--color-gold);
+    font-size: var(--text-small);
     letter-spacing: 0.25em;
     text-transform: uppercase;
 }
 
 /* style our main Couture Culture heading */
 .welcome h1 {
-    margin: 1.5rem 0;
-    color: #d4b483;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin: var(--space-md) 0;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: var(--text-display);
     font-weight: 400;
     letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
 }
 
 /* style our tagline */
 .tagline {
-    color: #f5f0e8;
-    font-size: 1.25rem;
+    color: var(--color-ivory);
+    font-size: var(--text-large);
+}
+
+/* highlight our navigation links */
+a.tagline:hover {
+    color: var(--color-gold);
 }
 
 /* style our welcome description */
 .description {
     max-width: 550px;
-    margin: 1.5rem auto;
-    color: #f5f0e8;
+    margin: var(--space-md) auto;
+    color: var(--color-ivory);
     line-height: 1.8;
 }
 
 /* style our temporary development message */
 .development-status {
-    margin-top: 2.5rem;
-    color: #d4b483;
+    margin-top: var(--space-xl);
+    color: var(--color-gold);
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
+}
+
+/* adjust our welcome section for mobile screens */
+@media (max-width: 480px) {
+    .app {
+        padding: var(--space-sm);
+    }
+
+    .welcome {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .welcome h1 {
+        font-size: 2.25rem;
+    }
+
+    .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+    }
 }

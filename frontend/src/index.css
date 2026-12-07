@@ -1,13 +1,20 @@
+/* bring in our reusable design values */
+@import "./styles/variables.css";
+@import "./styles/components.css";
+@import "./styles/responsive.css";
+
 /* include padding and borders in element sizing */
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 /* set our global font and colors */
 :root {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #f5f0e8;
-    background-color: #171613;
+    font-family: var(--font-body);
+    color: var(--color-ivory);
+    background-color: var(--color-black);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -18,6 +25,17 @@ body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* style our headings */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
 }
 
 /* use our global font for form elements */
@@ -28,8 +46,37 @@ textarea {
     font: inherit;
 }
 
+/* show when a button can be clicked */
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 /* remove default link styling */
 a {
     color: inherit;
     text-decoration: none;
+}
+
+/* keep images inside their containers */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* highlight elements during keyboard navigation */
+:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+}
+
+/* style highlighted text */
+::selection {
+    color: var(--color-black);
+    background-color: var(--color-gold);
 }

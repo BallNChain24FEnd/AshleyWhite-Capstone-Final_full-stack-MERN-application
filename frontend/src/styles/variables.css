@@ -1,0 +1,39 @@
+/* store our reusable design values */
+:root {
+    /* main application colors */
+    --color-black: #0d0d0d;
+    --color-charcoal: #191919;
+    --color-gold: #d4b483;
+    --color-ivory: #f5f0e8;
+    --color-taupe: #b8aa98;
+    --color-antique-gold: #a68a64;
+    --color-border: #594b38;
+
+    /* colors for user feedback */
+    --color-success: #8fbc8f;
+    --color-error: #e89b9b;
+
+    /* heading and body fonts */
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: Arial, Helvetica, sans-serif;
+
+    /* reusable font sizes */
+    --text-small: 0.875rem;
+    --text-base: 1rem;
+    --text-large: 1.25rem;
+    --text-heading: clamp(2rem, 5vw, 3.5rem);
+    --text-display: clamp(2.5rem, 8vw, 5rem);
+
+    /* spacing throughout our application */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 5rem;
+
+    /* layout and styling values */
+    --container-width: 1200px;
+    --radius-small: 4px;
+    --transition-speed: 0.25s;
+}
