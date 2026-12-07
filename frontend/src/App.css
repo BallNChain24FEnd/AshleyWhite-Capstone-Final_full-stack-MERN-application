@@ -1,0 +1,59 @@
+/* center our welcome section */
+.app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: #0d0d0d;
+}
+
+/* create our welcome container */
+.welcome {
+    width: 100%;
+    max-width: 800px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    border: 2px solid #d4b483;
+}
+
+/* style our introductory text */
+.eyebrow {
+    color: #d4b483;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+/* style our main Couture Culture heading */
+.welcome h1 {
+    margin: 1.5rem 0;
+    color: #d4b483;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+/* style our tagline */
+.tagline {
+    color: #f5f0e8;
+    font-size: 1.25rem;
+}
+
+/* style our welcome description */
+.description {
+    max-width: 550px;
+    margin: 1.5rem auto;
+    color: #f5f0e8;
+    line-height: 1.8;
+}
+
+/* style our temporary development message */
+.development-status {
+    margin-top: 2.5rem;
+    color: #d4b483;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
