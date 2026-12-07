@@ -1,0 +1,109 @@
+/* style our main navigation */
+.navbar {
+    background-color: var(--color-black);
+    border-bottom: 1px solid var(--color-antique-gold);
+}
+
+/* arrange our navigation content */
+.navbar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+}
+
+/* style our application name */
+.navbar-brand {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* style our application subtitle */
+.navbar-brand span {
+    display: block;
+    color: var(--color-taupe);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+}
+
+/* arrange our navigation links */
+.navbar-menu,
+.navbar-links,
+.navbar-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.navbar-menu {
+    width: 100%;
+}
+
+/* style our navigation text */
+.navbar-menu a {
+    font-size: var(--text-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* highlight our active page and hovered links */
+.navbar-menu a:not(.btn):hover,
+.navbar-menu a:not(.btn).active {
+    color: var(--color-gold);
+}
+
+.navbar-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* hide our mobile menu button on larger screens */
+.menu-toggle {
+    display: none;
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-gold);
+    background-color: transparent;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-small);
+}
+
+/* adjust our navigation for smaller screens */
+@media (max-width: 768px) {
+    .navbar-container {
+        gap: var(--space-sm);
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar-menu {
+        display: none;
+    }
+
+    .navbar-menu.open,
+    .navbar-links,
+    .navbar-account {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-menu.open {
+        padding-top: var(--space-sm);
+    }
+
+    .navbar-account .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}

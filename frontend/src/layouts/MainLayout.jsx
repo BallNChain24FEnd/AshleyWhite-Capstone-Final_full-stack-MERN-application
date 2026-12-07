@@ -1,17 +1,21 @@
 // bring in Outlet from React Router
 import { Outlet } from "react-router-dom";
 
+// bring in our navigation and footer
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
 // create our public application layout
 function MainLayout() {
     return (
         <div className="site-layout">
-            {/* navigation will be added later */}
+            <Navbar />
 
             <main className="app">
                 <Outlet />
             </main>
 
-            {/* footer will be added later */}
+            <Footer />
         </div>
     );
 }
