@@ -1,0 +1,191 @@
+/* allow our homepage to fill the available width */
+.home {
+    width: 100%;
+}
+
+/* create our main hero section */
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: 65vh;
+    padding: var(--space-xxl) 0;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #30271d 0%,
+        var(--color-black) 75%
+    );
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* style our main hero heading */
+.hero h1 {
+    margin: var(--space-md) 0;
+    font-size: var(--text-display);
+    color: var(--color-ivory);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--color-gold);
+}
+
+/* style our introductory text */
+.hero-description {
+    color: var(--color-gold);
+    font-size: var(--text-large);
+}
+
+.hero-introduction,
+.section-description {
+    max-width: 650px;
+    margin: var(--space-md) auto;
+    color: var(--color-taupe);
+    line-height: 1.8;
+}
+
+/* arrange our hero buttons */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+/* style our homepage sections */
+.home-section {
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.home-section .card-grid {
+    margin-top: var(--space-xl);
+}
+
+/* style our reusable experience cards */
+.experience-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: var(--space-lg);
+}
+
+.experience-number {
+    margin: 0;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+.experience-card h3 {
+    margin: var(--space-sm) 0;
+    color: var(--color-gold);
+    font-size: 1.75rem;
+}
+
+.experience-description {
+    flex: 1;
+    color: var(--color-taupe);
+}
+
+.experience-link {
+    align-self: flex-start;
+    margin-top: var(--space-sm);
+    color: var(--color-gold);
+    font-size: var(--text-small);
+}
+
+.experience-link:hover {
+    text-decoration: underline;
+}
+
+/* style our featured fashion house section */
+.featured-section,
+.join-section {
+    background-color: var(--color-charcoal);
+}
+
+/* arrange our featured fashion houses */
+.brand-showcase {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 180px), 1fr)
+    );
+    gap: var(--space-sm);
+    margin: var(--space-xl) 0;
+}
+
+.brand-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    padding: var(--space-sm);
+    color: var(--color-gold);
+    background-color: var(--color-black);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-heading);
+    font-size: var(--text-large);
+    transition: border-color var(--transition-speed),
+        color var(--transition-speed);
+}
+
+.brand-name:hover {
+    color: var(--color-ivory);
+    border-color: var(--color-gold);
+}
+
+/* display our inclusive fashion classifications */
+.fashion-types {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+.fashion-type {
+    padding: 0.75rem 1.5rem;
+    color: var(--color-gold);
+    border: 1px solid var(--color-antique-gold);
+    font-size: var(--text-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* add spacing to our registration invitation */
+.join-section .btn {
+    margin-top: var(--space-sm);
+}
+
+/* adjust our homepage for mobile screens */
+@media (max-width: 480px) {
+    .hero {
+        min-height: auto;
+        padding: var(--space-xl) 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .experience-card {
+        padding: var(--space-md);
+    }
+
+    .brand-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brand-name {
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .fashion-type {
+        flex: 1 1 40%;
+        padding: 0.75rem;
+    }
+}

@@ -6,23 +6,28 @@
     min-height: 100vh;
 }
 
-/* center our welcome section */
+/* allow our pages to fill the main content area */
 .app {
     flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-lg);
+    flex-direction: column;
+    min-width: 0;
     background-color: var(--color-black);
 }
 
-/* create our welcome container */
+/* center our remaining placeholder pages */
 .welcome {
-    width: 100%;
+    width: calc(100% - 4rem);
     max-width: 800px;
+    margin: auto;
     padding: var(--space-xl) var(--space-md);
     text-align: center;
     border: 2px solid var(--color-gold);
+}
+
+/* add spacing around our placeholder pages */
+.app:has(> .welcome) {
+    padding: var(--space-lg) 0;
 }
 
 /* style our introductory text */
@@ -33,7 +38,7 @@
     text-transform: uppercase;
 }
 
-/* style our main Couture Culture heading */
+/* style our placeholder headings */
 .welcome h1 {
     margin: var(--space-md) 0;
     color: var(--color-gold);
@@ -50,12 +55,11 @@
     font-size: var(--text-large);
 }
 
-/* highlight our navigation links */
 a.tagline:hover {
     color: var(--color-gold);
 }
 
-/* style our welcome description */
+/* style our placeholder descriptions */
 .description {
     max-width: 550px;
     margin: var(--space-md) auto;
@@ -63,7 +67,7 @@ a.tagline:hover {
     line-height: 1.8;
 }
 
-/* style our temporary development message */
+/* style our temporary development messages */
 .development-status {
     margin-top: var(--space-xl);
     color: var(--color-gold);
@@ -72,13 +76,10 @@ a.tagline:hover {
     text-transform: uppercase;
 }
 
-/* adjust our welcome section for mobile screens */
+/* adjust our layout for mobile screens */
 @media (max-width: 480px) {
-    .app {
-        padding: var(--space-sm);
-    }
-
     .welcome {
+        width: calc(100% - 2rem);
         padding: var(--space-lg) var(--space-sm);
     }
 

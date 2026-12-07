@@ -1,27 +1,127 @@
+// bring in Link from React Router
+import { Link } from "react-router-dom";
+
+// bring in our homepage components
+import Hero from "../components/Hero";
+import ExperienceCard from "../components/ExperienceCard";
+
+// bring in our homepage content
+import {
+    experiences,
+    featuredBrands,
+    fashionTypes
+} from "../data/homeContent";
+
+// bring in our homepage styles
+import "../styles/Home.css";
+
 // create our home page
 function Home() {
     return (
-        <section className="welcome">
-            <p className="eyebrow">
-                The Global Fashion Experience
-            </p>
+        <div className="home">
+            <Hero />
 
-            <h1>Couture Culture</h1>
+            {/* introduce our main fashion experiences */}
+            <section className="section home-section">
+                <div className="container">
+                    <p className="eyebrow">
+                        Discover Your Experience
+                    </p>
 
-            <p className="tagline">
-                Where Fashion Meets Culture
-            </p>
+                    <h2 className="section-title">
+                        The Couture Experience
+                    </h2>
 
-            <p className="description">
-                Discover the heritage, artistry, and influence
-                behind the world's most iconic fashion houses.
-            </p>
+                    <div className="card-grid">
+                        {experiences.map((experience) => (
+                            <ExperienceCard
+                                key={experience.number}
+                                experience={experience}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-            {/* temporary development message */}
-            <p className="development-status">
-                The experience is coming to life.
-            </p>
-        </section>
+            {/* introduce our featured fashion houses */}
+            <section className="section home-section featured-section">
+                <div className="container">
+                    <p className="eyebrow">Legends of Luxury</p>
+
+                    <h2 className="section-title">
+                        Iconic Fashion Houses
+                    </h2>
+
+                    <p className="section-description">
+                        Ten iconic fashion houses. Generations of
+                        craftsmanship. A lasting cultural legacy.
+                    </p>
+
+                    <div className="brand-showcase">
+                        {featuredBrands.map((brand) => (
+                            <Link
+                                key={brand.slug}
+                                to={`/brands/${brand.slug}`}
+                                className="brand-name"
+                            >
+                                {brand.name}
+                            </Link>
+                        ))}
+                    </div>
+
+                    <Link to="/brands" className="btn btn-secondary">
+                        Explore All Fashion Houses
+                    </Link>
+                </div>
+            </section>
+
+            {/* celebrate inclusive fashion classifications */}
+            <section className="section home-section">
+                <div className="container">
+                    <p className="eyebrow">
+                        Style Beyond Boundaries
+                    </p>
+
+                    <h2 className="section-title">
+                        Fashion Without Boundaries
+                    </h2>
+
+                    <p className="section-description">
+                        Celebrating individuality, creativity,
+                        and expression across fashion.
+                    </p>
+
+                    <div className="fashion-types">
+                        {fashionTypes.map((type) => (
+                            <span key={type} className="fashion-type">
+                                {type}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* invite visitors to join our community */}
+            <section className="section home-section join-section">
+                <div className="container">
+                    <p className="eyebrow">Your Fashion Journey</p>
+
+                    <h2 className="section-title">
+                        Join the Culture
+                    </h2>
+
+                    <p className="section-description">
+                        Become part of a community where fashion,
+                        creativity, and culture come together.
+                        Discover, create, and make your voice count.
+                    </p>
+
+                    <Link to="/register" className="btn btn-primary">
+                        Create Your Account
+                    </Link>
+                </div>
+            </section>
+        </div>
     );
 }
 
