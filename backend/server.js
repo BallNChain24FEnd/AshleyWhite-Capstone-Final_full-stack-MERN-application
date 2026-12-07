@@ -7,8 +7,10 @@ import connectDB from "./config/db.js";
 import userRoutes from "./routes/userRoutes.js";
 import challengeRoutes from "./routes/challengeRoutes.js";
 import competitionRoutes from "./routes/competitionRoutes.js";
+import brandRoutes from "./routes/brandRoutes.js";
 
 const app = express();
+
 const PORT = process.env.PORT || 3025;
 
 // Configure middleware
@@ -27,7 +29,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// Health check
+// Health check route
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         message: "Couture Culture API is healthy.",
@@ -39,8 +41,9 @@ app.get("/api/health", (req, res) => {
 app.use("/api/users", userRoutes);
 app.use("/api/challenges", challengeRoutes);
 app.use("/api/competitions", competitionRoutes);
+app.use("/api/brands", brandRoutes);
 
-// Handle invalid routes
+// Handle undefined routes
 app.use((req, res) => {
     res.status(404).json({
         message: "Route not found."
