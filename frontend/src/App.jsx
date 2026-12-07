@@ -8,6 +8,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 // bring in our pages
 import Home from "./pages/Home";
 import BrandDirectory from "./pages/BrandDirectory";
+import BrandHistory from "./pages/BrandHistory";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -24,15 +25,7 @@ function App() {
 
                 <Route path="brands" element={<BrandDirectory />} />
 
-                <Route
-                    path="brands/:slug"
-                    element={
-                        <PlaceholderPage
-                            title="Fashion House History"
-                            description="Discover the heritage and influence behind each fashion house."
-                        />
-                    }
-                />
+                <Route path="brands/:slug" element={<BrandHistory />} />
 
                 <Route
                     path="challenges"
