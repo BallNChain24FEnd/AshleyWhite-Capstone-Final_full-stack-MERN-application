@@ -7,6 +7,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 
 // bring in our pages
 import Home from "./pages/Home";
+import BrandDirectory from "./pages/BrandDirectory";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -21,15 +22,7 @@ function App() {
             <Route element={<MainLayout />}>
                 <Route index element={<Home />} />
 
-                <Route
-                    path="brands"
-                    element={
-                        <PlaceholderPage
-                            title="Fashion Houses"
-                            description="Explore the world's most iconic luxury fashion houses."
-                        />
-                    }
-                />
+                <Route path="brands" element={<BrandDirectory />} />
 
                 <Route
                     path="brands/:slug"

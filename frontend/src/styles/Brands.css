@@ -1,0 +1,166 @@
+/* style our directory heading */
+.directory-heading {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+/* arrange our search and filter controls */
+.brand-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background-color: var(--color-charcoal);
+    border: 1px solid var(--color-border);
+}
+
+.brand-filters .form-group {
+    margin-bottom: 0;
+}
+
+/* arrange our fashion classification buttons */
+.brand-filter-types {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.brand-filter-types .btn {
+    font-size: 0.75rem;
+}
+
+/* style our reset button */
+.reset-filters {
+    justify-self: start;
+    padding: var(--space-xs) 0;
+    color: var(--color-gold);
+    background: transparent;
+    border: none;
+}
+
+.reset-filters:hover {
+    text-decoration: underline;
+}
+
+/* display our filtered results */
+.brand-results {
+    margin: var(--space-lg) 0;
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+}
+
+.brand-group {
+    margin-bottom: var(--space-xl);
+}
+
+.brand-group h2 {
+    color: var(--color-gold);
+    font-size: 1.75rem;
+}
+
+/* style our reusable fashion house cards */
+.brand-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    transition: border-color var(--transition-speed);
+}
+
+.brand-card:hover {
+    border-color: var(--color-gold);
+}
+
+/* create our editorial fashion house covers */
+.brand-card-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: var(--space-md);
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #30271d,
+        var(--color-black)
+    );
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand-cover-name {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+.brand-card-cover span {
+    color: var(--color-taupe);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* arrange our fashion house information */
+.brand-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md);
+}
+
+.brand-card-content h3 {
+    margin: var(--space-xs) 0;
+    color: var(--color-ivory);
+    font-size: 1.75rem;
+}
+
+.brand-founder {
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+}
+
+/* display our fashion classification labels */
+.brand-classifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0;
+}
+
+.brand-type {
+    padding: 0.25rem 0.5rem;
+    color: var(--color-gold);
+    border: 1px solid var(--color-border);
+    font-size: 0.7rem;
+}
+
+.brand-card-content .experience-link {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+/* adjust our directory for smaller screens */
+@media (max-width: 768px) {
+    .brand-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-filter-types .btn {
+        flex: 1 1 45%;
+        width: auto;
+        padding: 0.75rem;
+    }
+
+    .brand-card-cover {
+        min-height: 150px;
+    }
+
+    .brand-cover-name {
+        font-size: 1.75rem;
+    }
+}
