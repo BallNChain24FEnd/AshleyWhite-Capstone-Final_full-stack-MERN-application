@@ -1,9 +1,8 @@
 // bring in our React hooks
 import { useEffect, useState } from "react";
 
-// get our backend API URL
-const API_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:3025/api";
+// bring in our centralized API service
+import api from "../services/api";
 
 // create our individual brand data hook
 function useBrand(slug) {
@@ -24,27 +23,20 @@ function useBrand(slug) {
             setNotFound(false);
 
             try {
-                const response = await fetch(
-                    `${API_URL}/brands/${encodeURIComponent(slug)}`,
+                const data = await api.get(
+                    `/brands/${encodeURIComponent(slug)}`,
                     { signal: controller.signal }
                 );
-
-                if (response.status === 404) {
-                    setNotFound(true);
-                    return;
-                }
-
-                if (!response.ok) {
-                    throw new Error("Unable to retrieve fashion house history.");
-                }
-
-                const data = await response.json();
 
                 if (!controller.signal.aborted) {
                     setBrand(data);
                 }
             } catch (error) {
-                if (!controller.signal.aborted) {
+                if (controller.signal.aborted) return;
+
+                if (error.status === 404) {
+                    setNotFound(true);
+                } else {
                     setError(error.message);
                 }
             } finally {
