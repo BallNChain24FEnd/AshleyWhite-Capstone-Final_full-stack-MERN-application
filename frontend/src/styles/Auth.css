@@ -1,0 +1,93 @@
+/* center our authentication pages */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 70vh;
+    padding: var(--space-xl) var(--space-sm);
+    background: radial-gradient(
+        ellipse at center,
+        #211b14,
+        var(--color-black) 75%
+    );
+}
+
+/* create our luxury authentication card */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-xl);
+    background-color: var(--color-charcoal);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-small);
+}
+
+/* style our authentication headings */
+.auth-header {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.auth-header .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+}
+
+.auth-header h1 {
+    margin: var(--space-sm) 0;
+    color: var(--color-gold);
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.auth-description {
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+}
+
+/* arrange our form fields */
+.auth-card form {
+    width: 100%;
+}
+
+.auth-card .form-control:focus {
+    border-color: var(--color-gold);
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: var(--space-xs);
+}
+
+/* style our registration and login links */
+.auth-footer {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    font-size: var(--text-small);
+    color: var(--color-taupe);
+}
+
+.auth-footer a {
+    color: var(--color-gold);
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* adjust our authentication pages for mobile screens */
+@media (max-width: 480px) {
+    .auth-page {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .auth-card {
+        padding: var(--space-md);
+    }
+
+    .auth-header .eyebrow {
+        letter-spacing: 0.1em;
+    }
+}

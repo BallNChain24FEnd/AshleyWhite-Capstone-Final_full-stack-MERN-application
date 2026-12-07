@@ -9,6 +9,8 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Home from "./pages/Home";
 import BrandDirectory from "./pages/BrandDirectory";
 import BrandHistory from "./pages/BrandHistory";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -47,25 +49,9 @@ function App() {
                     }
                 />
 
-                <Route
-                    path="register"
-                    element={
-                        <PlaceholderPage
-                            title="Join Couture Culture"
-                            description="Become part of our global fashion community."
-                        />
-                    }
-                />
+                <Route path="register" element={<Register />} />
 
-                <Route
-                    path="login"
-                    element={
-                        <PlaceholderPage
-                            title="Welcome Back"
-                            description="Sign in to your Couture Culture account."
-                        />
-                    }
-                />
+                <Route path="login" element={<Login />} />
 
                 {/* handle invalid page URLs */}
                 <Route path="*" element={<NotFound />} />
