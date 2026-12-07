@@ -1,57 +1,84 @@
 # Couture Culture — API Testing
 
-## Phase 1: User Authentication and Security
+## Testing Results Summary thus Far
 
-### Testing Summary
+| Phase | Numbered Tests | Passed |
+| --- | --- | --- |
+| Phase 1 — Foundation and Authentication | 16 | 16 |
+| Phase 2 — Backend Development | 44 | 44 |
+| Total | 60 | 60 |
 
-| Testing Category | Postman Tests Passed |
-|---|---:|
-| Server and database verification | 3 |
-| User registration and validation | 5 |
-| User login and JWT generation | 4 |
-| Protected user profiles | 4 |
-| Total | 16 |
+## Phase 2 — Backend Development
 
-### Test Accounts
+Commits 9–22
 
-| User | Username | Email |
-|---|---|---|
-| User A | CoutureCurator | curator@example.com |
-| User B | FashionEnthusiast | enthusiast@example.com |
+### Challenge CRUD and Authorization
 
-### Initial Results
+| Test | Description | Expected | Result |
+| --- | --- | --- | --- |
+| 17 | Create Womenswear challenge | 201 Created | Passed |
+| 18 | Create Menswear challenge | 201 Created | Passed |
+| 19 | Create Unisex challenge | 201 Created | Passed |
+| 20 | Create All Fashion challenge | 201 Created | Passed |
+| 21 | Retrieve User A challenges | 200 OK | Passed |
+| 22 | Retrieve User B challenges | 200 OK | Passed |
+| 23 | Retrieve individual challenge | 200 OK | Passed |
+| 24 | Filter challenges by Menswear | 200 OK | Passed |
+| 25 | Invalid fashion classification | 400 Bad Request | Passed |
+| 26 | Update challenge details | 200 OK | Passed |
+| 27 | Invalid classification update | 400 Bad Request | Passed |
+| 28 | Protected field update rejection | 400 Bad Request | Passed |
+| 29 | Create temporary challenge | 201 Created | Passed |
+| 30 | Update temporary classification | 200 OK | Passed |
+| 31 | Delete temporary challenge | 200 OK | Passed |
+| 32 | Retrieve deleted challenge | 404 Not Found | Passed |
+| 33 | Unauthorized challenge retrieval | 403 Forbidden | Passed |
+| 34 | Unauthorized challenge update | 403 Forbidden | Passed |
+| 35 | Unauthorized challenge deletion | 403 Forbidden | Passed |
+| 36 | Unauthenticated challenge request | 401 Unauthorized | Passed |
 
-| Test | Method | Endpoint | Expected Status | Result |
-|---|---|---|---|---|
-| 1. Welcome Route | GET | / | 200 OK | Passed |
-| 2. API Health Check | GET | /api/health | 200 OK | Passed |
-| 3. Invalid Route | GET | /api/invalid | 404 Not Found | Passed |
+### FashionEntry CRUD and Authorization
 
-### Registration Results
+| Test | Description | Expected | Result |
+| --- | --- | --- | --- |
+| 37 | Create Chanel fashion entry | 201 Created | Passed |
+| 38 | Retrieve nested fashion entries | 200 OK | Passed |
+| 39 | Incompatible fashion classification | 400 Bad Request | Passed |
+| 40 | Update Chanel fashion entry | 200 OK | Passed |
+| 41 | Delete temporary fashion entry | 200 OK | Passed |
+| 42 | Retrieve individual fashion entry | 200 OK | Passed |
+| 43 | Unauthorized fashion entry update | 403 Forbidden | Passed |
+| 44 | Incompatible classification update | 400 Bad Request | Passed |
 
-| Test | Description | Method | Endpoint | Expected | Actual | Status |
-|---|---|---|---|---|---|---|
-| 4 | Register User A | POST | /api/users/register | 201 | 201 | Passed |
-| 5 | Register User B | POST | /api/users/register | 201 | 201 | Passed |
-| 6 | Duplicate registration | POST | /api/users/register | 409 | 409 | Passed |
-| 7 | Missing required field | POST | /api/users/register | 400 | 400 | Passed |
-| 8 | Invalid password length | POST | /api/users/register | 400 | 400 | Passed |
+### Public Competitions and Voting
 
-### Login Results
+| Test | Description | Expected | Result |
+| --- | --- | --- | --- |
+| 45 | Publish insufficient entries | 400 Bad Request | Passed |
+| 46 | Publish eligible competition | 200 OK | Passed |
+| 47 | Public competition filtering | 200 OK | Passed |
+| 48 | User A votes for Chanel | 201 Created | Passed |
+| 49 | Duplicate vote prevention | 409 Conflict | Passed |
+| 50 | User B votes for Dior | 201 Created | Passed |
+| 51 | Public percentage-only results | 200 OK | Passed |
+| 52 | Configurable vote count visibility | 200 OK | Passed |
 
-| Test | Description | Method | Endpoint | Expected | Actual | Status |
-|---|---|---|---|---|---|---|
-| 9 | Login User A | POST | /api/users/login | 200 | 200 | Passed |
-| 10 | Login User B | POST | /api/users/login | 200 | 200 | Passed |
-| 11 | Incorrect password | POST | /api/users/login | 401 | 401 | Passed |
-| 12 | Unregistered email | POST | /api/users/login | 401 | 401 | Passed |
+### Fashion House History
 
-### Protected Profile Results
+| Test | Description | Expected | Result |
+| --- | --- | --- | --- |
+| 53 | Retrieve ten fashion houses | 200 OK | Passed |
+| 54 | Retrieve Chanel history | 200 OK | Passed |
+| 55 | Combined fashion house filtering | 200 OK | Passed |
 
-| Test | Description | Method | Endpoint | Expected | Actual | Status |
-|---|---|---|---|---|---|---|
-| 13 | Get User A profile | GET | /api/users/me | 200 | 200 | Passed |
-| 14 | Get User B profile | GET | /api/users/me | 200 | 200 | Passed |
-| 15 | Profile without token | GET | /api/users/me | 401 | 401 | Passed |
-| 16 | Profile with invalid token | GET | /api/users/me | 401 | 401 | Passed |
+### Final Backend Integration
 
+| Test | Description | Expected | Result |
+| --- | --- | --- | --- |
+| 56 | Public competition details and privacy | 200 OK | Passed |
+| 57 | Unauthenticated voting | 401 Unauthorized | Passed |
+| 58 | Unauthorized competition closing | 403 Forbidden | Passed |
+| 59 | Owner challenge retrieval and vote privacy | 200 OK | Passed |
+| 60 | Invalid fashion house validation | 400 Bad Request | Passed |
+
+Phase 2 result: 44 of 44 numbered Postman tests passed.
