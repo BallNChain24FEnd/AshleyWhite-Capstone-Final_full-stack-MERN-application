@@ -7,10 +7,11 @@ import {
     useLocation
 } from "react-router-dom";
 
-// bring in our custom hooks and reusable form
+// bring in our custom hooks and components
 import useChallenge from "../hooks/useChallenge";
 import useChallengeActions from "../hooks/useChallengeActions";
 import ChallengeForm from "../components/ChallengeForm";
+import FashionEntries from "../components/FashionEntries";
 import "../styles/Challenge.css";
 
 // manage an individual fashion challenge
@@ -151,13 +152,11 @@ function ManageChallenge() {
                             )}
                         </div>
 
-                        <section className="card challenge-entry-section">
-                            <h2>Fashion Entries</h2>
-
-                            <p className="challenge-note">
-                                Fashion entry management is coming soon.
-                            </p>
-                        </section>
+                        {/* manage our challenge's fashion entries */}
+                        <FashionEntries
+                            key={`${challenge._id}-${challenge.fashionType}`}
+                            challenge={challenge}
+                        />
 
                         {challenge.status === "Draft" && (
                             <section className="card challenge-danger">

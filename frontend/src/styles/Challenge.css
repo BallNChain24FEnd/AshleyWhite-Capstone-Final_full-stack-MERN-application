@@ -43,7 +43,7 @@
     font-size: var(--text-small);
 }
 
-/* style our reusable challenge form */
+/* style our reusable challenge and entry forms */
 .challenge-form-card {
     padding: var(--space-lg);
 }
@@ -125,6 +125,63 @@
     text-align: center;
 }
 
+/* arrange our fashion entries */
+.entry-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.entry-toolbar h2 {
+    margin: 0;
+}
+
+.entry-grid {
+    margin-top: var(--space-lg);
+}
+
+.entry-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    overflow-wrap: anywhere;
+}
+
+.entry-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background-color: var(--color-black);
+    border-radius: var(--radius-small);
+}
+
+.entry-card h3 {
+    margin: var(--space-xs) 0;
+    color: var(--color-gold);
+    font-size: 1.3rem;
+}
+
+.entry-card p {
+    margin: var(--space-xs) 0;
+}
+
+.entry-brand {
+    color: var(--color-gold);
+    font-size: var(--text-small);
+}
+
+.entry-brand:hover {
+    text-decoration: underline;
+}
+
+.entry-card .challenge-form-actions {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
 /* adjust our forms for smaller screens */
 @media (max-width: 600px) {
     .challenge-form-grid {
@@ -142,5 +199,10 @@
 
     .challenge-form-actions .btn {
         width: 100%;
+    }
+
+    .entry-toolbar {
+        align-items: stretch;
+        flex-direction: column;
     }
 }
