@@ -5,6 +5,10 @@ import { Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 
+// bring in our route protection components
+import ProtectedRoute from "./components/ProtectedRoute";
+import GuestRoute from "./components/GuestRoute";
+
 // bring in our pages
 import Home from "./pages/Home";
 import BrandDirectory from "./pages/BrandDirectory";
@@ -49,45 +53,48 @@ function App() {
                     }
                 />
 
-                <Route path="register" element={<Register />} />
+                {/* guest-only authentication routes */}
+                <Route element={<GuestRoute />}>
+                    <Route path="register" element={<Register />} />
+                    <Route path="login" element={<Login />} />
+                </Route>
 
-                <Route path="login" element={<Login />} />
-
-                {/* handle invalid page URLs */}
                 <Route path="*" element={<NotFound />} />
             </Route>
 
-            {/* dashboard routes */}
-            <Route path="dashboard" element={<DashboardLayout />}>
-                <Route
-                    index
-                    element={
-                        <PlaceholderPage
-                            title="The Atelier"
-                            description="Manage your personal fashion challenges."
-                        />
-                    }
-                />
+            {/* protect our dashboard routes */}
+            <Route element={<ProtectedRoute />}>
+                <Route path="dashboard" element={<DashboardLayout />}>
+                    <Route
+                        index
+                        element={
+                            <PlaceholderPage
+                                title="The Atelier"
+                                description="Manage your personal fashion challenges."
+                            />
+                        }
+                    />
 
-                <Route
-                    path="create"
-                    element={
-                        <PlaceholderPage
-                            title="Create a Challenge"
-                            description="Bring your next fashion competition to life."
-                        />
-                    }
-                />
+                    <Route
+                        path="create"
+                        element={
+                            <PlaceholderPage
+                                title="Create a Challenge"
+                                description="Bring your next fashion competition to life."
+                            />
+                        }
+                    />
 
-                <Route
-                    path="challenges/:id"
-                    element={
-                        <PlaceholderPage
-                            title="Manage Challenge"
-                            description="Manage your fashion entries and competition details."
-                        />
-                    }
-                />
+                    <Route
+                        path="challenges/:id"
+                        element={
+                            <PlaceholderPage
+                                title="Manage Challenge"
+                                description="Manage your fashion entries and competition details."
+                            />
+                        }
+                    />
+                </Route>
             </Route>
         </Routes>
     );

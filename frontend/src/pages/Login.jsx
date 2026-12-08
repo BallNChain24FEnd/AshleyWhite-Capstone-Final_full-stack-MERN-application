@@ -21,6 +21,16 @@ function Login() {
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
+    // retrieve our original protected page
+    const from = location.state?.from;
+    const pathname = from?.pathname;
+
+    const destination =
+        pathname === "/dashboard" ||
+        pathname?.startsWith("/dashboard/")
+            ? `${pathname}${from.search || ""}${from.hash || ""}`
+            : "/dashboard";
+
     // update our controlled form fields
     function handleChange(event) {
         const { name, value } = event.target;
@@ -43,7 +53,7 @@ function Login() {
                 password: form.password
             });
 
-            navigate("/dashboard", { replace: true });
+            navigate(destination, { replace: true });
         } catch (error) {
             setError(error.message);
         } finally {
@@ -59,7 +69,12 @@ function Login() {
             linkText="Register"
             linkTo="/register"
         >
-            {/* display our successful registration message */}
+            {from && !error && (
+                <p className="message" role="status">
+                    Please sign in to access The Atelier.
+                </p>
+            )}
+
             {location.state?.message && !error && (
                 <p className="message message-success" role="status">
                     {location.state.message}

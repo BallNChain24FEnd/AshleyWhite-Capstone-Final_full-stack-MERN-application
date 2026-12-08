@@ -1,12 +1,25 @@
 // bring in our React hooks
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // bring in our context and API service
 import AuthContext from "./AuthContext";
 import api from "../services/api";
 
-// set our application token storage key
 const TOKEN_KEY = "coutureCultureToken";
+
+// retrieve our JWT expiration time
+function getExpiration(token) {
+    try {
+        const payload = token.split(".")[1];
+        const decoded = atob(
+            payload.replace(/-/g, "+").replace(/_/g, "/")
+        );
+
+        return Number(JSON.parse(decoded).exp) * 1000;
+    } catch {
+        return 0;
+    }
+}
 
 // create our authentication provider
 function AuthProvider({ children }) {
@@ -18,13 +31,20 @@ function AuthProvider({ children }) {
     const [loading, setLoading] = useState(Boolean(token));
     const [error, setError] = useState("");
 
-    // restore our user session when the application loads
-    useEffect(() => {
-        const controller = new AbortController();
+    // sign out our current user
+    const logout = useCallback(() => {
+        localStorage.removeItem(TOKEN_KEY);
+        setToken("");
+        setUser(null);
+        setLoading(false);
+        setError("");
+    }, []);
 
-        if (!token) {
-            return () => controller.abort();
-        }
+    // restore our authenticated session
+    useEffect(() => {
+        if (!token) return;
+
+        const controller = new AbortController();
 
         async function restoreSession() {
             try {
@@ -35,14 +55,13 @@ function AuthProvider({ children }) {
 
                 if (!controller.signal.aborted) {
                     setUser(data);
+                    setError("");
                 }
             } catch (error) {
                 if (controller.signal.aborted) return;
 
                 if ([401, 404].includes(error.status)) {
-                    localStorage.removeItem(TOKEN_KEY);
-                    setToken("");
-                    setUser(null);
+                    logout();
                 } else {
                     setUser(null);
                     setError(error.message);
@@ -57,7 +76,23 @@ function AuthProvider({ children }) {
         restoreSession();
 
         return () => controller.abort();
-    }, [token]);
+    }, [token, logout]);
+
+    // sign out when our JWT expires
+    useEffect(() => {
+        if (!token) return;
+
+        const remaining = getExpiration(token) - Date.now();
+
+        const timer = setTimeout(
+            logout,
+            Number.isFinite(remaining)
+                ? Math.max(0, remaining)
+                : 0
+        );
+
+        return () => clearTimeout(timer);
+    }, [token, logout]);
 
     // save our authenticated user and JWT
     function saveSession(data) {
@@ -68,6 +103,7 @@ function AuthProvider({ children }) {
         localStorage.setItem(TOKEN_KEY, data.token);
         setToken(data.token);
         setUser(data.user);
+        setLoading(false);
         setError("");
     }
 
@@ -85,16 +121,7 @@ function AuthProvider({ children }) {
         return data.user;
     }
 
-    // sign out our current user
-    function logout() {
-        localStorage.removeItem(TOKEN_KEY);
-        setToken("");
-        setUser(null);
-        setLoading(false);
-        setError("");
-    }
-
-    // share our authentication state with the application
+    // share our authentication state
     const value = {
         user,
         token,

@@ -4,7 +4,6 @@
     border-bottom: 1px solid var(--color-antique-gold);
 }
 
-/* arrange our navigation content */
 .navbar-container {
     display: flex;
     flex-direction: column;
@@ -14,7 +13,7 @@
     padding-bottom: var(--space-md);
 }
 
-/* style our application name */
+/* style our application branding */
 .navbar-brand {
     color: var(--color-gold);
     font-family: var(--font-heading);
@@ -24,7 +23,6 @@
     text-transform: uppercase;
 }
 
-/* style our application subtitle */
 .navbar-brand span {
     display: block;
     color: var(--color-taupe);
@@ -48,14 +46,12 @@
     width: 100%;
 }
 
-/* style our navigation text */
 .navbar-menu a {
     font-size: var(--text-small);
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
-/* highlight our active page and hovered links */
 .navbar-menu a:not(.btn):hover,
 .navbar-menu a:not(.btn).active {
     color: var(--color-gold);
@@ -66,12 +62,20 @@
     text-underline-offset: 6px;
 }
 
-/* hide our mobile menu button on larger screens */
+/* display our authenticated username */
+.navbar-user {
+    color: var(--color-gold);
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* style our mobile menu button */
 .menu-toggle {
     display: none;
     padding: var(--space-xs) var(--space-sm);
     color: var(--color-gold);
-    background-color: transparent;
+    background: transparent;
     border: 1px solid var(--color-gold);
     border-radius: var(--radius-small);
 }
