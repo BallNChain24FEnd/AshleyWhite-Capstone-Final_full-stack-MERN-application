@@ -15,6 +15,7 @@ import BrandDirectory from "./pages/BrandDirectory";
 import BrandHistory from "./pages/BrandHistory";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -65,15 +66,7 @@ function App() {
             {/* protect our dashboard routes */}
             <Route element={<ProtectedRoute />}>
                 <Route path="dashboard" element={<DashboardLayout />}>
-                    <Route
-                        index
-                        element={
-                            <PlaceholderPage
-                                title="The Atelier"
-                                description="Manage your personal fashion challenges."
-                            />
-                        }
-                    />
+                    <Route index element={<Dashboard />} />
 
                     <Route
                         path="create"
@@ -100,5 +93,4 @@ function App() {
     );
 }
 
-// make our App component available to other files
 export default App;
