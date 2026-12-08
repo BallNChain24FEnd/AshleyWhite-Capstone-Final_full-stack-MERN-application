@@ -1,0 +1,146 @@
+/* style our challenge management pages */
+.challenge-page {
+    width: 100%;
+}
+
+.challenge-container {
+    max-width: 900px;
+}
+
+.challenge-back {
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+    color: var(--color-gold);
+    font-size: var(--text-small);
+}
+
+.challenge-back:hover {
+    text-decoration: underline;
+}
+
+.challenge-page-header {
+    margin-bottom: var(--space-xl);
+}
+
+.challenge-page-header h1 {
+    margin: var(--space-sm) 0;
+    color: var(--color-gold);
+    font-size: var(--text-heading);
+    overflow-wrap: anywhere;
+}
+
+.challenge-page-header > p:last-child {
+    color: var(--color-taupe);
+}
+
+/* display our challenge classification and status */
+.challenge-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+}
+
+/* style our reusable challenge form */
+.challenge-form-card {
+    padding: var(--space-lg);
+}
+
+.challenge-form-card h2,
+.challenge-entry-section h2,
+.challenge-danger h2 {
+    margin: 0 0 var(--space-md);
+    color: var(--color-gold);
+    font-size: 1.5rem;
+}
+
+.challenge-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.challenge-form fieldset:disabled {
+    opacity: 0.7;
+}
+
+.challenge-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.challenge-form textarea {
+    min-height: 140px;
+}
+
+.challenge-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+/* style our management sections */
+.challenge-entry-section,
+.challenge-danger {
+    margin-top: var(--space-lg);
+}
+
+.challenge-note {
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+    line-height: 1.7;
+}
+
+.challenge-form-card p,
+.challenge-entry-section p,
+.challenge-danger p {
+    overflow-wrap: anywhere;
+}
+
+.challenge-danger {
+    border-color: var(--color-error);
+}
+
+.challenge-danger h2 {
+    color: var(--color-error);
+}
+
+.btn-danger {
+    color: var(--color-error);
+    background: transparent;
+    border-color: var(--color-error);
+}
+
+.btn-danger:hover:not(:disabled) {
+    color: var(--color-black);
+    background-color: var(--color-error);
+}
+
+.challenge-error {
+    text-align: center;
+}
+
+/* adjust our forms for smaller screens */
+@media (max-width: 600px) {
+    .challenge-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .challenge-form-card {
+        padding: var(--space-md);
+    }
+
+    .challenge-form-actions {
+        flex-direction: column;
+    }
+
+    .challenge-form-actions .btn {
+        width: 100%;
+    }
+}

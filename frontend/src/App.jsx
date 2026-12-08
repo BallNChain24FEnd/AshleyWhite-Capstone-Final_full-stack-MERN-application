@@ -16,6 +16,8 @@ import BrandHistory from "./pages/BrandHistory";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import CreateChallenge from "./pages/CreateChallenge";
+import ManageChallenge from "./pages/ManageChallenge";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -70,22 +72,12 @@ function App() {
 
                     <Route
                         path="create"
-                        element={
-                            <PlaceholderPage
-                                title="Create a Challenge"
-                                description="Bring your next fashion competition to life."
-                            />
-                        }
+                        element={<CreateChallenge />}
                     />
 
                     <Route
                         path="challenges/:id"
-                        element={
-                            <PlaceholderPage
-                                title="Manage Challenge"
-                                description="Manage your fashion entries and competition details."
-                            />
-                        }
+                        element={<ManageChallenge />}
                     />
                 </Route>
             </Route>
