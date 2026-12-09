@@ -1,4 +1,4 @@
-/* keep page content within a consistent width */
+/* establish our reusable container and section styles */
 .container {
     width: 100%;
     max-width: var(--container-width);
@@ -6,37 +6,31 @@
     padding: 0 var(--space-lg);
 }
 
-/* add spacing between page sections */
 .section {
     padding: var(--space-xxl) 0;
 }
 
-/* style our section headings */
 .section-title {
     margin: 0 0 var(--space-md);
     color: var(--color-gold);
     font-size: var(--text-heading);
 }
 
-/* create a reusable card layout */
+/* style our reusable cards */
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 260px), 1fr)
-    );
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: var(--space-lg);
 }
 
-/* style our application cards */
 .card {
     padding: var(--space-md);
-    background-color: var(--color-charcoal);
+    background: var(--color-charcoal);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-small);
 }
 
-/* create our shared button styles */
+/* style our application buttons */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -49,32 +43,29 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    transition: background-color var(--transition-speed),
-        color var(--transition-speed);
+    transition: var(--transition-speed);
 }
 
-/* style our primary buttons */
 .btn-primary {
     color: var(--color-black);
-    background-color: var(--color-gold);
+    background: var(--color-gold);
 }
 
-.btn-primary:hover:not(:disabled) {
-    background-color: var(--color-ivory);
+.btn-primary:hover {
+    background: var(--color-ivory);
 }
 
-/* style our secondary buttons */
 .btn-secondary {
     color: var(--color-gold);
-    background-color: transparent;
+    background: transparent;
 }
 
-.btn-secondary:hover:not(:disabled) {
+.btn-secondary:hover {
     color: var(--color-black);
-    background-color: var(--color-gold);
+    background: var(--color-gold);
 }
 
-/* create consistent form spacing */
+/* style our reusable forms */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -82,18 +73,16 @@
     margin-bottom: var(--space-md);
 }
 
-/* style our form labels */
 .form-label {
     color: var(--color-ivory);
     font-size: var(--text-small);
 }
 
-/* style our form inputs */
 .form-control {
     width: 100%;
     padding: 0.85rem;
     color: var(--color-ivory);
-    background-color: var(--color-charcoal);
+    background: var(--color-charcoal);
     border: 1px solid var(--color-antique-gold);
     border-radius: var(--radius-small);
 }
@@ -102,13 +91,12 @@
     color: var(--color-taupe);
 }
 
-/* allow text areas to grow vertically */
 textarea.form-control {
     min-height: 120px;
     resize: vertical;
 }
 
-/* display messages to our users */
+/* display our application messages */
 .message {
     padding: var(--space-sm);
     margin: var(--space-sm) 0;
@@ -124,10 +112,139 @@ textarea.form-control {
     color: var(--color-error);
 }
 
-/* style loading and empty page messages */
 .loading,
 .empty-state {
     padding: var(--space-xl);
     color: var(--color-taupe);
     text-align: center;
+}
+
+/* style our global music player */
+.music-player {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1000;
+    width: 350px;
+    max-width: calc(100% - 2.5rem);
+    padding: 0.85rem;
+    color: var(--color-ivory);
+    background: var(--color-black);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.music-player-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.music-symbol {
+    color: var(--color-gold);
+    font-size: 1.75rem;
+}
+
+.music-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-label {
+    margin: 0;
+    color: var(--color-gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.music-title {
+    margin: 0.2rem 0;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.music-status {
+    color: var(--color-taupe);
+    font-size: 0.7rem;
+}
+
+.music-play-button {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: var(--color-black);
+    background: var(--color-gold);
+    border: none;
+    border-radius: 50%;
+}
+
+.music-expand-button,
+.music-mute-button {
+    padding: 0.4rem;
+    color: var(--color-gold);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.music-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.music-controls .form-control {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.music-volume {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+}
+
+.music-volume input {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--color-gold);
+}
+
+.music-error {
+    margin: 0.5rem 0 0;
+    color: var(--color-error);
+    font-size: 0.75rem;
+}
+
+/* leave space for our floating music player */
+body {
+    padding-bottom: 110px;
+}
+
+/* adjust our music player for smaller screens */
+@media (max-width: 480px) {
+    .music-player {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        width: 320px;
+        max-width: calc(100% - 1.5rem);
+        padding: 0.65rem;
+    }
+
+    .music-title {
+        font-size: 0.9rem;
+    }
+
+    .music-play-button {
+        width: 34px;
+        height: 34px;
+    }
 }

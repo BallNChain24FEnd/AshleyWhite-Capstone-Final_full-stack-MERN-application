@@ -7,8 +7,11 @@ import { BrowserRouter } from "react-router-dom";
 import AuthProvider from "./context/AuthProvider";
 import MusicProvider from "./context/MusicContext";
 
-// bring in our application and styles
+// bring in our application and music player
 import App from "./App";
+import MusicPlayer from "./components/MusicPlayer";
+
+// bring in our global styles
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
@@ -17,6 +20,7 @@ createRoot(document.getElementById("root")).render(
             <AuthProvider>
                 <MusicProvider>
                     <App />
+                    <MusicPlayer />
                 </MusicProvider>
             </AuthProvider>
         </BrowserRouter>
