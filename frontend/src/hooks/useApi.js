@@ -2,541 +2,178 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import useAuth from "./useAuth";
 
-// bring in our React hooks
-
-// bring in our centralized API service
-
-// create our individual brand data hook
-function useBrand(slug) {
-    const [brand, setBrand] = useState(null);
+// Share loading, retry and cancellation logic across API requests.
+function useRequest(path, { token, logout, enabled = true, reset = false,
+    listError = "", details = false, handleNotFound = false,
+    reportUnauthorized = false, resetList = false, initial = null } = {}) {
+    const [data, setData] = useState(initial);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [notFound, setNotFound] = useState(false);
     const [retryCount, setRetryCount] = useState(0);
 
-    // retrieve our selected fashion house
     useEffect(() => {
+        if (!enabled) return;
         const controller = new AbortController();
+        const options = { signal: controller.signal, ...(token ? { token } : {}) };
 
-        async function fetchBrand() {
+        async function fetchData() {
             setLoading(true);
-            setBrand(null);
             setError("");
             setNotFound(false);
+            if (reset) setData(resetList ? [] : null);
 
             try {
-                const data = await api.get(
-                    `/brands/${encodeURIComponent(slug)}`,
-                    { signal: controller.signal }
-                );
-
-                if (!controller.signal.aborted) {
-                    setBrand(data);
+                let result;
+                if (details) {
+                    const [competition, voting] = await Promise.all([
+                        api.get(path, options),
+                        api.get(`${path}/results`, options)
+                    ]);
+                    result = { ...competition, results: voting.results };
+                } else {
+                    result = await api.get(path, options);
                 }
+                if (listError && !Array.isArray(result)) {
+                    throw new Error(listError);
+                }
+                if (!controller.signal.aborted) setData(result);
             } catch (error) {
                 if (controller.signal.aborted) return;
-
-                if (error.status === 404) {
-                    setNotFound(true);
-                } else {
-                    setError(error.message);
+                if (logout && error.status === 401) {
+                    logout();
+                    if (!reportUnauthorized) return;
                 }
+                if (handleNotFound && error.status === 404) setNotFound(true);
+                else setError(error.message);
             } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
 
-        fetchBrand();
-
-        // cancel our request when the page changes
+        fetchData();
         return () => controller.abort();
-    }, [slug, retryCount]);
+    }, [path, token, logout, enabled, reset, listError, details,
+        handleNotFound, reportUnauthorized, resetList, retryCount]);
 
-    // allow our users to retry a failed request
-    const retry = () => setRetryCount((count) => count + 1);
+    const retry = () => setRetryCount(count => count + 1);
+    return { data, setData, loading, error, setError, notFound, retry };
+}
 
+// Share submission and authentication error handling for CRUD actions.
+function useActions(token, logout, setError) {
+    const [submitting, setSubmitting] = useState(false);
+
+    async function performAction(action) {
+        setSubmitting(true);
+        setError("");
+        try {
+            return await action({ token });
+        } catch (error) {
+            if (error.status === 401) logout();
+            setError(error.message);
+            return null;
+        } finally {
+            setSubmitting(false);
+        }
+    }
+    return { submitting, performAction };
+}
+
+export function useBrand(slug) {
+    const { data: brand, loading, error, notFound, retry } = useRequest(
+        `/brands/${encodeURIComponent(slug)}`, { reset: true, handleNotFound: true }
+    );
     return { brand, loading, error, notFound, retry };
 }
 
-// make our custom hook available to other files
-export { useBrand };
-
-// bring in our React hooks
-
-// bring in our centralized API service
-
-// create our custom brand data hook
-function useBrands() {
-    const [brands, setBrands] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [retryCount, setRetryCount] = useState(0);
-
-    // retrieve our fashion houses from the backend
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function fetchBrands() {
-            setLoading(true);
-            setError("");
-
-            try {
-                const data = await api.get("/brands", {
-                    signal: controller.signal
-                });
-
-                if (!Array.isArray(data)) {
-                    throw new Error("Unexpected brand data received.");
-                }
-
-                if (!controller.signal.aborted) {
-                    setBrands(data);
-                }
-            } catch (error) {
-                if (!controller.signal.aborted) {
-                    setError(error.message);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchBrands();
-
-        // cancel our request when the component unmounts
-        return () => controller.abort();
-    }, [retryCount]);
-
-    // allow our users to retry a failed request
-    const retry = () => setRetryCount((count) => count + 1);
-
+export function useBrands() {
+    const { data: brands, loading, error, retry } = useRequest("/brands", {
+        initial: [], listError: "Unexpected brand data received."
+    });
     return { brands, loading, error, retry };
 }
 
-// make our custom hook available to other files
-export { useBrands };
-
-// bring in our React hooks
-
-// bring in our authentication hook and API service
-
-// retrieve an individual fashion challenge
-function useChallenge(id) {
+export function useChallenge(id) {
     const { token, logout } = useAuth();
-
-    const [challenge, setChallenge] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [retryCount, setRetryCount] = useState(0);
-
-    useEffect(() => {
-        if (!token || !id) return;
-
-        const controller = new AbortController();
-
-        async function fetchChallenge() {
-            setLoading(true);
-            setChallenge(null);
-            setError("");
-
-            try {
-                const data = await api.get(
-                    `/challenges/${encodeURIComponent(id)}`,
-                    {
-                        token,
-                        signal: controller.signal
-                    }
-                );
-
-                if (!controller.signal.aborted) {
-                    setChallenge(data);
-                }
-            } catch (error) {
-                if (controller.signal.aborted) return;
-
-                if (error.status === 401) {
-                    logout();
-                    return;
-                }
-
-                setError(error.message);
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchChallenge();
-
-        return () => controller.abort();
-    }, [id, token, retryCount, logout]);
-
-    // retry our challenge request
-    function retry() {
-        setRetryCount((previous) => previous + 1);
-    }
-
-    return {
-        challenge,
-        setChallenge,
-        loading,
-        error,
-        retry
-    };
+    const { data: challenge, setData: setChallenge, loading, error, retry } =
+        useRequest(`/challenges/${encodeURIComponent(id)}`, {
+            token, logout, enabled: Boolean(token && id), reset: true
+        });
+    return { challenge, setChallenge, loading, error, retry };
 }
 
-export { useChallenge };
-
-// bring in our React hook
-
-// bring in our authentication hook and API service
-
-// manage our challenge CRUD operations
-function useChallengeActions() {
+export function useChallenges() {
     const { token, logout } = useAuth();
+    const { data: challenges, loading, error, retry } = useRequest("/challenges", {
+        token, logout, enabled: Boolean(token), initial: [],
+        listError: "Unexpected challenge data received."
+    });
+    return { challenges, loading, error, retry };
+}
 
-    const [submitting, setSubmitting] = useState(false);
+export function useChallengeActions() {
+    const { token, logout } = useAuth();
     const [error, setError] = useState("");
+    const { submitting, performAction } = useActions(token, logout, setError);
 
-    // reuse our request handling
-    async function performAction(action) {
-        setSubmitting(true);
-        setError("");
-
-        try {
-            return await action();
-        } catch (error) {
-            if (error.status === 401) {
-                logout();
-            }
-
-            setError(error.message);
-
-            return null;
-        } finally {
-            setSubmitting(false);
-        }
-    }
-
-    // create a new challenge
     function createChallenge(values) {
-        return performAction(() =>
-            api.post("/challenges", values, { token })
-        );
+        return performAction(options => api.post("/challenges", values, options));
     }
-
-    // update an existing challenge
     function updateChallenge(id, values) {
-        return performAction(() =>
-            api.put(`/challenges/${id}`, values, { token })
-        );
+        return performAction(options => api.put(`/challenges/${id}`, values, options));
     }
-
-    // delete an existing challenge
     function deleteChallenge(id) {
-        return performAction(() =>
-            api.delete(`/challenges/${id}`, { token })
-        );
+        return performAction(options => api.delete(`/challenges/${id}`, options));
     }
+    return { createChallenge, updateChallenge, deleteChallenge, submitting, error };
+}
 
+// Retrieve the public directory or a competition with its voting results.
+export function useCompetitions(id = "") {
+    const { data, loading, error, retry } = useRequest(
+        id ? `/competitions/${id}` : "/competitions", { details: Boolean(id) }
+    );
     return {
-        createChallenge,
-        updateChallenge,
-        deleteChallenge,
-        submitting,
-        error
+        competitions: Array.isArray(data) ? data : [],
+        competition: data?.competition ?? null,
+        entries: data?.fashionEntries ?? [],
+        results: data?.results ?? [],
+        loading, error, retry
     };
 }
 
-export { useChallengeActions };
-
-// bring in our React hooks
-
-// bring in our authentication hook and API service
-
-// retrieve our user's fashion challenges
-function useChallenges() {
+// Keep fashion entry state synchronized after successful CRUD requests.
+export function useFashionEntries(challengeId) {
     const { token, logout } = useAuth();
-
-    const [challenges, setChallenges] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [retryCount, setRetryCount] = useState(0);
-
-    useEffect(() => {
-        if (!token) return;
-
-        const controller = new AbortController();
-
-        async function fetchChallenges() {
-            setLoading(true);
-            setError("");
-
-            try {
-                const data = await api.get("/challenges", {
-                    token,
-                    signal: controller.signal
-                });
-
-                if (!Array.isArray(data)) {
-                    throw new Error("Unexpected challenge data received.");
-                }
-
-                if (!controller.signal.aborted) {
-                    setChallenges(data);
-                }
-            } catch (error) {
-                if (controller.signal.aborted) return;
-
-                // sign out if our session is no longer valid
-                if (error.status === 401) {
-                    logout();
-                    return;
-                }
-
-                setError(error.message);
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchChallenges();
-
-        return () => controller.abort();
-    }, [token, retryCount, logout]);
-
-    // allow our user to retry a failed request
-    function retry() {
-        setRetryCount((previous) => previous + 1);
-    }
-
-    return {
-        challenges,
-        loading,
-        error,
-        retry
-    };
-}
-
-export { useChallenges };
-
-// bring in our React hooks and API service
-
-// retrieve our public competition data
-function useCompetitions(id = "") {
-    const [competitions, setCompetitions] = useState([]);
-    const [competition, setCompetition] = useState(null);
-    const [entries, setEntries] = useState([]);
-    const [results, setResults] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [retryCount, setRetryCount] = useState(0);
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function fetchCompetitions() {
-            setLoading(true);
-            setError("");
-
-            try {
-                const options = {
-                    signal: controller.signal
-                };
-
-                if (id) {
-                    // retrieve our competition and voting results
-                    const [details, voting] = await Promise.all([
-                        api.get(`/competitions/${id}`, options),
-                        api.get(`/competitions/${id}/results`, options)
-                    ]);
-
-                    if (!controller.signal.aborted) {
-                        setCompetition(details.competition);
-                        setEntries(details.fashionEntries);
-                        setResults(voting.results);
-                    }
-                } else {
-                    const data = await api.get(
-                        "/competitions",
-                        options
-                    );
-
-                    if (!controller.signal.aborted) {
-                        setCompetitions(data);
-                    }
-                }
-            } catch (error) {
-                if (!controller.signal.aborted) {
-                    setError(error.message);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchCompetitions();
-
-        return () => controller.abort();
-    }, [id, retryCount]);
-
-    function retry() {
-        setRetryCount((previous) => previous + 1);
-    }
-
-    return {
-        competitions,
-        competition,
-        entries,
-        results,
-        loading,
-        error,
-        retry
-    };
-}
-
-export { useCompetitions };
-
-// bring in our React hooks
-
-// bring in our authentication hook and API service
-
-// manage our challenge's fashion entries
-function useFashionEntries(challengeId) {
-    const { token, logout } = useAuth();
-
-    const [entries, setEntries] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [submitting, setSubmitting] = useState(false);
-    const [error, setError] = useState("");
-    const [retryCount, setRetryCount] = useState(0);
-
     const endpoint = `/challenges/${challengeId}/entries`;
-
-    // retrieve our fashion entries
-    useEffect(() => {
-        if (!token || !challengeId) return;
-
-        const controller = new AbortController();
-
-        async function fetchEntries() {
-            setLoading(true);
-            setEntries([]);
-            setError("");
-
-            try {
-                const data = await api.get(endpoint, {
-                    token,
-                    signal: controller.signal
-                });
-
-                if (!controller.signal.aborted) {
-                    setEntries(data);
-                }
-            } catch (error) {
-                if (controller.signal.aborted) return;
-
-                if (error.status === 401) logout();
-
-                setError(error.message);
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchEntries();
-
-        return () => controller.abort();
-    }, [challengeId, endpoint, token, logout, retryCount]);
-
-    // reuse our submission and error handling
-    async function performAction(action) {
-        setSubmitting(true);
-        setError("");
-
-        try {
-            return await action();
-        } catch (error) {
-            if (error.status === 401) logout();
-
-            setError(error.message);
-
-            return null;
-        } finally {
-            setSubmitting(false);
-        }
-    }
+    const { data: entries, setData: setEntries, loading, error, setError, retry } =
+        useRequest(endpoint, {
+            token, logout, enabled: Boolean(token && challengeId),
+            initial: [], reset: true, resetList: true, reportUnauthorized: true
+        });
+    const { submitting, performAction } = useActions(token, logout, setError);
 
     async function createEntry(values) {
-        const data = await performAction(() =>
-            api.post(endpoint, values, { token })
-        );
-
+        const data = await performAction(options => api.post(endpoint, values, options));
         if (data?.fashionEntry) {
-            setEntries((previous) => [
-                ...previous,
-                data.fashionEntry
-            ]);
+            setEntries(previous => [...previous, data.fashionEntry]);
         }
-
         return data;
     }
-
     async function updateEntry(id, values) {
-        const data = await performAction(() =>
-            api.put(`${endpoint}/${id}`, values, { token })
-        );
-
+        const data = await performAction(options => api.put(`${endpoint}/${id}`, values, options));
         if (data?.fashionEntry) {
-            setEntries((previous) =>
-                previous.map((entry) =>
-                    entry._id === id ? data.fashionEntry : entry
-                )
-            );
+            setEntries(previous => previous.map(entry =>
+                entry._id === id ? data.fashionEntry : entry
+            ));
         }
-
         return data;
     }
-
     async function deleteEntry(id) {
-        const data = await performAction(() =>
-            api.delete(`${endpoint}/${id}`, { token })
-        );
-
-        if (data) {
-            setEntries((previous) =>
-                previous.filter((entry) => entry._id !== id)
-            );
-        }
-
+        const data = await performAction(options => api.delete(`${endpoint}/${id}`, options));
+        if (data) setEntries(previous => previous.filter(entry => entry._id !== id));
         return data;
     }
-
-    function retry() {
-        setRetryCount((previous) => previous + 1);
-    }
-
-    return {
-        entries,
-        loading,
-        submitting,
-        error,
-        retry,
-        createEntry,
-        updateEntry,
-        deleteEntry
-    };
+    return { entries, loading, submitting, error, retry, createEntry, updateEntry, deleteEntry };
 }
-
-export { useFashionEntries };

@@ -10,6 +10,16 @@
 
 The application uses production CORS configuration as well.
 
+## Code Organization and Consolidation
+
+During the final development stages, I reviewed the application structure and consolidated related components, custom hooks, pages, and stylesheets to improve maintainability and reduce unnecessary file duplication. Several files contain multiple closely related functions or components as i noticed.
+
+### What Improvements I wish to make
+
+Future development will focus on expanding fashion house content, additional competition categories, accessibility improvements, comprehensive regression testing, image licensing verification, and production account security.
+
+Couture Culture is an independent educational capstone project developed for the Per Scholas AI Native Software Development program.
+
 ## Project Description
 
 Couture Culture is a full-stack MERN application that combines
