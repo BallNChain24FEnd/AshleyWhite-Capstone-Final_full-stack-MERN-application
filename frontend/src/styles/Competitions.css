@@ -1,0 +1,176 @@
+/* style our public competition pages */
+.competition-page {
+    width: 100%;
+}
+
+.competition-header {
+    max-width: 800px;
+    margin: 0 auto var(--space-xl);
+    text-align: center;
+}
+
+.competition-header h1 {
+    margin: var(--space-sm) 0;
+    color: var(--color-gold);
+    font-size: var(--text-display);
+}
+
+.competition-header h2 {
+    color: var(--color-ivory);
+    font-size: 1.6rem;
+}
+
+.competition-header p {
+    color: var(--color-taupe);
+    line-height: 1.8;
+}
+
+.competition-header .eyebrow {
+    color: var(--color-gold);
+}
+
+/* arrange our competition filters */
+.competition-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.competition-filters .form-group {
+    margin-bottom: 0;
+}
+
+.competition-filters > .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.competition-card {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.competition-card h2 {
+    color: var(--color-gold);
+    font-size: 1.6rem;
+}
+
+.competition-card .btn {
+    margin-top: auto;
+}
+
+/* compare our fashion looks */
+.competition-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.comparison-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.comparison-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-black);
+}
+
+.comparison-brand {
+    margin-top: var(--space-md);
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+.comparison-brand:hover {
+    text-decoration: underline;
+}
+
+.comparison-card h3 {
+    font-size: 1.25rem;
+}
+
+.comparison-card p {
+    color: var(--color-taupe);
+}
+
+/* display our voting percentages */
+.voting-results {
+    margin-top: auto;
+    padding: var(--space-md) 0;
+}
+
+.vote-percentage {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+}
+
+.vote-track {
+    height: 10px;
+    margin-top: var(--space-sm);
+    background: var(--color-black);
+    border-radius: var(--radius-small);
+    overflow: hidden;
+}
+
+.vote-fill {
+    height: 100%;
+    background: var(--color-gold);
+    transition: width var(--transition-speed);
+}
+
+.competition-note {
+    margin-top: var(--space-lg);
+    color: var(--color-taupe);
+    text-align: center;
+}
+
+/* adjust our comparisons for mobile screens */
+@media (max-width: 768px) {
+    .competition-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .competition-comparison {
+        gap: var(--space-xs);
+    }
+
+    .comparison-card {
+        padding: var(--space-xs);
+    }
+
+    .comparison-brand {
+        font-size: 1.25rem;
+    }
+
+    .comparison-card h3 {
+        font-size: 1rem;
+    }
+
+    .comparison-card p {
+        font-size: var(--text-small);
+    }
+
+    .comparison-card .btn {
+        padding: 0.65rem 0.4rem;
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+
+    .vote-percentage {
+        font-size: 1.8rem;
+    }
+}

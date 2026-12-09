@@ -1,47 +1,36 @@
-// bring in our React hooks and navigation
+// bring in our React hook and routing hooks
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
-// bring in our authentication hook and components
+// bring in our authentication hook and reusable form components
 import useAuth from "../hooks/useAuth";
 import AuthFormLayout from "../components/AuthFormLayout";
 import FormField from "../components/FormField";
 
-// create our login page
+// sign in to our fashion experience
 function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
-    const [form, setForm] = useState({
-        email: "",
-        password: ""
-    });
-
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
-    // retrieve our original protected page
+    // return our user to their requested page
     const from = location.state?.from;
     const pathname = from?.pathname;
 
-    const destination =
+    const allowedDestination =
         pathname === "/dashboard" ||
-        pathname?.startsWith("/dashboard/")
-            ? `${pathname}${from.search || ""}${from.hash || ""}`
-            : "/dashboard";
+        pathname?.startsWith("/dashboard/") ||
+        /^\/challenges\/[a-f0-9]{24}$/i.test(pathname || "");
 
-    // update our controlled form fields
-    function handleChange(event) {
-        const { name, value } = event.target;
+    const destination = allowedDestination
+        ? `${pathname}${from.search || ""}${from.hash || ""}`
+        : "/dashboard";
 
-        setForm((previous) => ({
-            ...previous,
-            [name]: value
-        }));
-    }
-
-    // submit our login credentials
     async function handleSubmit(event) {
         event.preventDefault();
         setError("");
@@ -49,8 +38,8 @@ function Login() {
 
         try {
             await login({
-                email: form.email.trim().toLowerCase(),
-                password: form.password
+                email: email.trim(),
+                password
             });
 
             navigate(destination, { replace: true });
@@ -64,26 +53,28 @@ function Login() {
     return (
         <AuthFormLayout
             title="Welcome Back"
-            description="Your fashion journey continues."
+            description="Sign in to your Couture Culture experience."
             footerText="New to Couture Culture?"
-            linkText="Register"
+            linkText="Join the Culture"
             linkTo="/register"
         >
-            {from && !error && (
-                <p className="message" role="status">
-                    Please sign in to access The Atelier.
+            {error && (
+                <p className="message message-error" role="alert">
+                    {error}
                 </p>
             )}
 
-            {location.state?.message && !error && (
+            {!error && location.state?.message && (
                 <p className="message message-success" role="status">
                     {location.state.message}
                 </p>
             )}
 
-            {error && (
-                <p className="message message-error" role="alert">
-                    {error}
+            {!error && from && (
+                <p className="challenge-note">
+                    {pathname?.startsWith("/challenges/")
+                        ? "Please sign in to cast your vote."
+                        : "Please sign in to access The Atelier."}
                 </p>
             )}
 
@@ -92,25 +83,23 @@ function Login() {
                     label="Email Address"
                     name="email"
                     type="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    autoComplete="username"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    autoComplete="email"
                 />
 
                 <FormField
                     label="Password"
                     name="password"
                     type="password"
-                    value={form.password}
-                    onChange={handleChange}
-                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
                     autoComplete="current-password"
                 />
 
                 <button
                     type="submit"
-                    className="btn btn-primary auth-submit"
+                    className="btn btn-primary"
                     disabled={submitting}
                 >
                     {submitting ? "Signing In..." : "Sign In"}
@@ -120,5 +109,4 @@ function Login() {
     );
 }
 
-// make our login page available to other files
 export default Login;

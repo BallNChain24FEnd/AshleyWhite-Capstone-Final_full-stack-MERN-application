@@ -1,47 +1,45 @@
 // bring in our React hook and routing components
 import { useState } from "react";
 import {
-    Link,
-    useParams,
-    useNavigate,
-    useLocation
+    Link, useParams, useNavigate, useLocation
 } from "react-router-dom";
 
-// bring in our custom hooks and components
+// bring in our hooks, components and API service
 import useChallenge from "../hooks/useChallenge";
 import useChallengeActions from "../hooks/useChallengeActions";
+import useAuth from "../hooks/useAuth";
 import ChallengeForm from "../components/ChallengeForm";
 import FashionEntries from "../components/FashionEntries";
+import api from "../services/api";
+
 import "../styles/Challenge.css";
 
-// manage an individual fashion challenge
+// manage our individual fashion challenge
 function ManageChallenge() {
     const { id } = useParams();
     const navigate = useNavigate();
     const location = useLocation();
+    const { token, logout } = useAuth();
 
     const {
-        challenge,
-        setChallenge,
-        loading,
-        error,
-        retry
+        challenge, setChallenge, loading, error, retry
     } = useChallenge(id);
 
     const {
-        updateChallenge,
-        deleteChallenge,
-        submitting,
-        error: actionError
+        updateChallenge, deleteChallenge,
+        submitting, error: actionError
     } = useChallengeActions();
 
     const [message, setMessage] = useState(
         location.state?.message || ""
     );
 
-    // update our existing challenge
+    const [publishing, setPublishing] = useState(false);
+    const [competitionError, setCompetitionError] = useState("");
+
     async function handleUpdate(values) {
         setMessage("");
+        setCompetitionError("");
 
         const data = await updateChallenge(id, values);
 
@@ -51,15 +49,13 @@ function ManageChallenge() {
         }
     }
 
-    // confirm before deleting our challenge
     async function handleDelete() {
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this challenge?"
-        );
-
-        if (!confirmed) return;
+        if (!window.confirm("Are you sure you want to delete this challenge?")) {
+            return;
+        }
 
         setMessage("");
+        setCompetitionError("");
 
         const data = await deleteChallenge(id);
 
@@ -67,6 +63,45 @@ function ManageChallenge() {
             navigate("/dashboard", { replace: true });
         }
     }
+
+    // publish or close our fashion competition
+    async function handleCompetition(action) {
+        const confirmation = action === "publish"
+            ? "Publish this competition? Entries can no longer be edited."
+            : "Close this competition? Voting will permanently end.";
+
+        if (!window.confirm(confirmation)) return;
+
+        setPublishing(true);
+        setCompetitionError("");
+        setMessage("");
+
+        try {
+            const data = await api.patch(
+                `/competitions/${id}/${action}`,
+                {},
+                { token }
+            );
+
+            setChallenge((previous) => ({
+                ...previous,
+                ...data.competition
+            }));
+
+            setMessage(data.message);
+
+            // retrieve our updated challenge and entries
+            retry();
+        } catch (error) {
+            if (error.status === 401) logout();
+
+            setCompetitionError(error.message);
+        } finally {
+            setPublishing(false);
+        }
+    }
+
+    const busy = submitting || publishing;
 
     return (
         <section className="challenge-page section">
@@ -86,7 +121,6 @@ function ManageChallenge() {
                         </p>
 
                         <button
-                            type="button"
                             className="btn btn-secondary"
                             onClick={retry}
                         >
@@ -97,7 +131,6 @@ function ManageChallenge() {
                     <>
                         <header className="challenge-page-header">
                             <p className="eyebrow">Manage Challenge</p>
-
                             <h1>{challenge.title}</h1>
 
                             <div className="challenge-details">
@@ -110,15 +143,15 @@ function ManageChallenge() {
                             </div>
                         </header>
 
-                        {message && !actionError && (
+                        {message && !actionError && !competitionError && (
                             <p className="message message-success" role="status">
                                 {message}
                             </p>
                         )}
 
-                        {actionError && (
+                        {(actionError || competitionError) && (
                             <p className="message message-error" role="alert">
-                                {actionError}
+                                {competitionError || actionError}
                             </p>
                         )}
 
@@ -130,7 +163,7 @@ function ManageChallenge() {
                                     key={`${challenge._id}-${challenge.updatedAt}`}
                                     initialValues={challenge}
                                     onSubmit={handleUpdate}
-                                    submitting={submitting}
+                                    submitting={busy}
                                     submitLabel="Save Changes"
                                 />
                             ) : (
@@ -152,11 +185,55 @@ function ManageChallenge() {
                             )}
                         </div>
 
-                        {/* manage our challenge's fashion entries */}
                         <FashionEntries
-                            key={`${challenge._id}-${challenge.fashionType}`}
+                            key={`${challenge._id}-${challenge.fashionType}-${challenge.status}`}
                             challenge={challenge}
                         />
+
+                        <section className="card challenge-entry-section">
+                            <h2>Competition Status</h2>
+
+                            {challenge.status === "Draft" ? (
+                                <>
+                                    <p className="challenge-note">
+                                        Add at least two fashion entries
+                                        representing two different fashion
+                                        houses before publishing.
+                                    </p>
+
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => handleCompetition("publish")}
+                                        disabled={busy}
+                                    >
+                                        {publishing
+                                            ? "Publishing..."
+                                            : "Publish Competition"}
+                                    </button>
+                                </>
+                            ) : challenge.status === "Active" ? (
+                                <>
+                                    <p className="challenge-note">
+                                        Your competition is open for public voting.
+                                    </p>
+
+                                    <button
+                                        className="btn btn-secondary"
+                                        onClick={() => handleCompetition("close")}
+                                        disabled={busy}
+                                    >
+                                        {publishing
+                                            ? "Closing..."
+                                            : "Close Competition"}
+                                    </button>
+                                </>
+                            ) : (
+                                <p className="challenge-note">
+                                    This competition has ended.
+                                    Final results remain available.
+                                </p>
+                            )}
+                        </section>
 
                         {challenge.status === "Draft" && (
                             <section className="card challenge-danger">
@@ -168,10 +245,9 @@ function ManageChallenge() {
                                 </p>
 
                                 <button
-                                    type="button"
                                     className="btn btn-danger"
                                     onClick={handleDelete}
-                                    disabled={submitting}
+                                    disabled={busy}
                                 >
                                     Delete Challenge
                                 </button>
