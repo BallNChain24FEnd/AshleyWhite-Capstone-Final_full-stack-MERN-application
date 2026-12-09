@@ -1,5 +1,11 @@
 # Couture Culture: The Global Fashion Experience
 
+## Live Deployment
+
+- Backend: https://couture-culture-backend.onrender.com
+- Hosting: Render
+- Database: MongoDB Atlas
+
 ## Project Description
 
 Couture Culture is a full-stack MERN application that combines
