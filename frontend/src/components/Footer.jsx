@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 
 // bring in our footer styles
-import "../styles/Footer.css";
+import "../styles/Layout.css";
 
 // create our footer component
 function Footer() {

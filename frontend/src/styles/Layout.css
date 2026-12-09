@@ -1,0 +1,188 @@
+/* style our main navigation */
+.navbar {
+    background-color: var(--color-black);
+    border-bottom: 1px solid var(--color-antique-gold);
+}
+
+.navbar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+}
+
+/* style our application branding */
+.navbar-brand {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.navbar-brand span {
+    display: block;
+    color: var(--color-taupe);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+}
+
+/* arrange our navigation links */
+.navbar-menu,
+.navbar-links,
+.navbar-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.navbar-menu {
+    width: 100%;
+}
+
+.navbar-menu a {
+    font-size: var(--text-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.navbar-menu a:not(.btn):hover,
+.navbar-menu a:not(.btn).active {
+    color: var(--color-gold);
+}
+
+.navbar-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* display our authenticated username */
+.navbar-user {
+    color: var(--color-gold);
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* style our mobile menu button */
+.menu-toggle {
+    display: none;
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-gold);
+    background: transparent;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-small);
+}
+
+/* adjust our navigation for smaller screens */
+@media (max-width: 768px) {
+    .navbar-container {
+        gap: var(--space-sm);
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar-menu {
+        display: none;
+    }
+
+    .navbar-menu.open,
+    .navbar-links,
+    .navbar-account {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-menu.open {
+        padding-top: var(--space-sm);
+    }
+
+    .navbar-account .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* style our application footer */
+.footer {
+    background-color: var(--color-charcoal);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-xl) 0 var(--space-md);
+}
+
+/* arrange our footer content */
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+}
+
+/* style our footer application name */
+.footer-brand {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: var(--text-large);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* style our footer tagline */
+.footer-tagline {
+    margin: 0;
+    color: var(--color-taupe);
+    font-size: var(--text-small);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* arrange our footer links */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin: var(--space-sm) 0;
+}
+
+.footer-links a {
+    font-size: var(--text-small);
+}
+
+.footer-links a:hover {
+    color: var(--color-gold);
+}
+
+/* style our copyright and disclaimer */
+.footer-bottom {
+    width: 100%;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-taupe);
+    font-size: 0.75rem;
+}
+
+.footer-bottom p {
+    margin: var(--space-xs) 0;
+}
+
+/* adjust our footer for mobile screens */
+@media (max-width: 480px) {
+    .footer {
+        padding: var(--space-lg) 0;
+    }
+
+    .footer-links {
+        gap: var(--space-sm);
+    }
+}

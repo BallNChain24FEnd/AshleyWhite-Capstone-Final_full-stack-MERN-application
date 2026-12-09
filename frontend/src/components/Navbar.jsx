@@ -4,7 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 
 // bring in our authentication hook and styles
 import useAuth from "../hooks/useAuth";
-import "../styles/Navbar.css";
+import "../styles/Layout.css";
 
 // define our navigation links
 const navigationLinks = [

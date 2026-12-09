@@ -1,10 +1,10 @@
+import { useChallenges } from "../hooks/useApi";
 // bring in our React hook and routing component
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 // bring in our custom hooks
 import useAuth from "../hooks/useAuth";
-import useChallenges from "../hooks/useChallenges";
 
 // bring in our dashboard components and styles
 import DashboardStats from "../components/DashboardStats";

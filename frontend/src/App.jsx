@@ -1,3 +1,7 @@
+import { CreateChallenge, ManageChallenge } from "./pages/ManageChallenge";
+import { Competitions, CompetitionDetails } from "./pages/Competitions";
+import { Login, Register } from "./pages/Auth";
+import { BrandDirectory, BrandHistory } from "./pages/Brands";
 // bring in our routing components
 import { Routes, Route } from "react-router-dom";
 
@@ -6,20 +10,20 @@ import MainLayout from "./layouts/MainLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 
 // bring in our authentication routes
-import ProtectedRoute from "./components/ProtectedRoute";
-import GuestRoute from "./components/GuestRoute";
+import { ProtectedRoute, GuestRoute } from "./components/RouteGuards";
+
 
 // bring in our application pages
 import Home from "./pages/Home";
-import BrandDirectory from "./pages/BrandDirectory";
-import BrandHistory from "./pages/BrandHistory";
-import Competitions from "./pages/Competitions";
-import CompetitionDetails from "./pages/CompetitionDetails";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
+
+
+
+
+
+
 import Dashboard from "./pages/Dashboard";
-import CreateChallenge from "./pages/CreateChallenge";
-import ManageChallenge from "./pages/ManageChallenge";
+
+
 import NotFound from "./pages/NotFound";
 
 // bring in our application styles

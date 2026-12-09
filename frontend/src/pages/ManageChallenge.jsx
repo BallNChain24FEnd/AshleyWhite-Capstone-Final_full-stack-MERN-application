@@ -1,18 +1,83 @@
-// bring in our React hook and routing components
-import { useState } from "react";
-import {
-    Link, useParams, useNavigate, useLocation
-} from "react-router-dom";
-
-// bring in our hooks, components and API service
-import useChallenge from "../hooks/useChallenge";
-import useChallengeActions from "../hooks/useChallengeActions";
-import useAuth from "../hooks/useAuth";
+import { useChallenge, useChallengeActions } from "../hooks/useApi";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import ChallengeForm from "../components/ChallengeForm";
+import "../styles/Challenge.css";
+import { useState } from "react";
+import useAuth from "../hooks/useAuth";
 import FashionEntries from "../components/FashionEntries";
 import api from "../services/api";
 
-import "../styles/Challenge.css";
+// bring in our routing components
+
+// bring in our custom hook and reusable form
+
+// create our challenge creation page
+function CreateChallenge() {
+    const navigate = useNavigate();
+
+    const {
+        createChallenge,
+        submitting,
+        error
+    } = useChallengeActions();
+
+    // create our challenge and open its management page
+    async function handleCreate(values) {
+        const data = await createChallenge(values);
+
+        if (data?.challenge?._id) {
+            navigate(
+                `/dashboard/challenges/${data.challenge._id}`,
+                {
+                    replace: true,
+                    state: {
+                        message: "Challenge created successfully."
+                    }
+                }
+            );
+        }
+    }
+
+    return (
+        <section className="challenge-page section">
+            <div className="container challenge-container">
+                <Link to="/dashboard" className="challenge-back">
+                    Back to The Atelier
+                </Link>
+
+                <header className="challenge-page-header">
+                    <p className="eyebrow">The Creative Atelier</p>
+
+                    <h1>Create a Challenge</h1>
+
+                    <p>
+                        Bring your next fashion competition to life.
+                    </p>
+                </header>
+
+                <div className="card challenge-form-card">
+                    {error && (
+                        <p className="message message-error" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    <ChallengeForm
+                        onSubmit={handleCreate}
+                        submitting={submitting}
+                    />
+                </div>
+            </div>
+        </section>
+    );
+}
+
+export { CreateChallenge };
+
+// bring in our React hook and routing components
+
+// bring in our hooks, components and API service
+
 
 // manage our individual fashion challenge
 function ManageChallenge() {
@@ -260,4 +325,4 @@ function ManageChallenge() {
     );
 }
 
-export default ManageChallenge;
+export { ManageChallenge };

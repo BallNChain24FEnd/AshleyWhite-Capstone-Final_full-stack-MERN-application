@@ -1,10 +1,9 @@
+import { useBrands, useFashionEntries } from "../hooks/useApi";
 // bring in our React hook and routing component
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 // bring in our custom hooks and reusable form
-import useFashionEntries from "../hooks/useFashionEntries";
-import useBrands from "../hooks/useBrands";
 import FashionEntryForm from "./FashionEntryForm";
 
 // manage our challenge's fashion entries
