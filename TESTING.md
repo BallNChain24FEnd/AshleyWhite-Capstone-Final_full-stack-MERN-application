@@ -1,5 +1,52 @@
 # Couture Culture — Testing
 
+## Phase 4: Production Deployment
+
+### Test A: Live Backend
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Root endpoint | Welcome response | Passed |
+| Health endpoint | Successful health response | Passed |
+| Brand endpoint | Ten fashion houses returned | Passed |
+| Competition endpoint | Published competitions returned | Passed |
+
+### Test B: Public Frontend
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Homepage | Content and imagery displayed | Passed |
+| Brand directory | Ten fashion houses displayed | Passed |
+| Brand history | Individual history page loads | Passed |
+| Brand imagery | Historical and contemporary images displayed | Passed |
+| Competition directory | Published competitions displayed | Passed |
+| Competition details | Images and percentages displayed | Passed |
+| Voting privacy | Vote counts and voter identities hidden | Passed |
+| Soundtrack | Music plays after browser interaction | Passed |
+| React Router | Direct page refresh successful | Passed |
+
+### Test C: Authentication
+
+| Test | Expected Result | Status |
+|---|---|---|
+| User login | Authentication successful | Passed |
+| Private dashboard | Dashboard loads | Passed |
+| Challenge retrieval | Existing challenges displayed | Passed |
+| Challenge management | Management page opens | Passed |
+| Fashion entries | Existing entries displayed | Passed |
+| Session persistence | Authentication survives refresh | Passed |
+| Logout | Session successfully cleared | Passed |
+| Protected routes | Guests redirected to login | Passed |
+
+### Test D: Responsive Design
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Mobile homepage | Responsive layout displayed | Passed |
+| Mobile navigation | Menu opens and closes | Passed |
+| Competition layout | Usable on mobile devices | Passed |
+| Music player | Controls remain accessible | Passed |
+
 ## Phase 3 — Frontend Verification
 
 ### Competition Integration
