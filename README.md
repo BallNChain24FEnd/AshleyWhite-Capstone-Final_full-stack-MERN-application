@@ -1,10 +1,14 @@
 # Couture Culture: The Global Fashion Experience
 
-## Live Deployment
+## Deployment: Going Live!
 
+- Frontend: https://couture-culture.onrender.com
 - Backend: https://couture-culture-backend.onrender.com
-- Hosting: Render
-- Database: MongoDB Atlas
+- Frontend Hosting Site: Render Static
+- Backend Hosting Service: Render Web
+- With Database: MongoDB Atlas
+
+The application uses production CORS configuration as well.
 
 ## Project Description
 
