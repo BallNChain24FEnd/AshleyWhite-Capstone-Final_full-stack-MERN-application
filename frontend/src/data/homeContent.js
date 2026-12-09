@@ -3,6 +3,7 @@ export const experiences = [
     {
         number: "01",
         title: "The Archives",
+        image: "/images/home/archives.jpeg",
         description:
             "Explore the history, heritage, craftsmanship, and contemporary influence of the world's most iconic fashion houses.",
         linkText: "Explore the Archives",
@@ -11,6 +12,7 @@ export const experiences = [
     {
         number: "02",
         title: "The Runway",
+        image: "/images/home/runway.jpeg",
         description:
             "Discover fashion competitions, compare iconic looks, and celebrate creativity through our Who Wore It Best? experience.",
         linkText: "Enter the Runway",
@@ -19,6 +21,7 @@ export const experiences = [
     {
         number: "03",
         title: "The Atelier",
+        image: "/images/home/atelier.jpeg",
         description:
             "Express your creative vision by designing fashion challenges, curating entries, and sharing your competitions.",
         linkText: "Visit the Atelier",

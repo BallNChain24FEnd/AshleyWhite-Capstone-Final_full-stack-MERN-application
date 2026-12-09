@@ -6,7 +6,7 @@ function BrandCard({ brand }) {
     return (
         <article className="card brand-card">
             {/* display our fashion house identity */}
-            <div className="brand-card-cover">
+            <div className="brand-card-cover" style={{ backgroundImage: `linear-gradient(transparent, rgba(0,0,0,.85)), url(/images/brands/${brand.slug}/contemporary.jpeg)` }}>
                 <p className="brand-cover-name">{brand.name}</p>
                 <span>Established {brand.founded}</span>
             </div>

@@ -10,7 +10,7 @@ function BrandHero({ brand }) {
 
     return (
         <>
-            <header className="brand-history-hero">
+            <header className="brand-history-hero" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.85)), url(/images/brands/${brand.slug}/contemporary.jpeg)` }}>
                 <div className="container">
                     <p className="eyebrow">
                         The Archives · {brand.country}

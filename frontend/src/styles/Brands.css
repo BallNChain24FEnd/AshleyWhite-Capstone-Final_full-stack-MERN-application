@@ -164,3 +164,8 @@
         font-size: 1.75rem;
     }
 }
+
+/* display our archive photography */
+.directory-heading { background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.85)), url('/images/home/archives.jpeg') center/cover; padding: var(--space-xl) var(--space-sm); }
+.brand-card-cover { background-size: cover; background-position: center 25%; min-height: 320px; justify-content: flex-end; }
+.brand-cover-name, .brand-card-cover span { color: var(--color-ivory); text-shadow: 0 2px 6px #000; }

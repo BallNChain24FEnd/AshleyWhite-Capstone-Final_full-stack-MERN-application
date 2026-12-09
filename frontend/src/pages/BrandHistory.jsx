@@ -63,6 +63,7 @@ function BrandHistory() {
 
             <div className="container history-content">
                 <HistorySection title="The Heritage" eyebrow="Origins and Legacy">
+                    <img className="heritage-photo" src={`/images/brands/${brand.slug}/historical.jpeg`} alt={`${brand.name} heritage`} loading="lazy" />
                     <p>{brand.history}</p>
                 </HistorySection>
 

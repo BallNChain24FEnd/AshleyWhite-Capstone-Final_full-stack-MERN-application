@@ -70,6 +70,12 @@ const fashionEntrySchema = new Schema(
             ],
             validate: {
                 validator: function (value) {
+                    
+                    // Allow our local competition photographs
+                    if (/^\/images\/competitions\/[a-z0-9-]+\.jpeg$/.test(value)) {
+                        return true;
+                    }
+
                     try {
                         const url = new URL(value);
 
@@ -85,7 +91,7 @@ const fashionEntrySchema = new Schema(
                         return false;
                     }
                 },
-                message: "Please provide a valid HTTP or HTTPS image URL."
+                message: "Please provide a valid image URL or competition image path."
             }
         },
 

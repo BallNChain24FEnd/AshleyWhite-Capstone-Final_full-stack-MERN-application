@@ -64,7 +64,8 @@ function Home() {
                                 to={`/brands/${brand.slug}`}
                                 className="brand-name"
                             >
-                                {brand.name}
+                                <img src={`/images/brands/${brand.slug}/contemporary.jpeg`} alt="" loading="lazy" />
+                                <span>{brand.name}</span>
                             </Link>
                         ))}
                     </div>

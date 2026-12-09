@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 function ExperienceCard({ experience }) {
     return (
         <article className="card experience-card">
+            <img className="experience-photo" src={experience.image} alt="" loading="lazy" />
             <p className="experience-number">
                 {experience.number}
             </p>

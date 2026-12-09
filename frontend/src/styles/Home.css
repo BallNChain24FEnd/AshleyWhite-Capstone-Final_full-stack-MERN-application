@@ -189,3 +189,12 @@
         padding: 0.75rem;
     }
 }
+
+/* display our editorial photography */
+.hero { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.85)), url('/images/home/hero.jpeg') center/cover; min-height: 75vh; }
+.hero-introduction { color: var(--color-ivory); }
+.experience-photo { width: 100%; aspect-ratio: 3/2; object-fit: cover; margin-bottom: var(--space-md); }
+.brand-name { flex-direction: column; padding: 0; overflow: hidden; }
+.brand-name img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.brand-name span { padding: var(--space-sm); }
+@media (max-width: 480px) { .hero { min-height: 65vh; } }

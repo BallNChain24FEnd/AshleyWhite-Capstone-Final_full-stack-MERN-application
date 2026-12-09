@@ -170,3 +170,7 @@
         width: 100%;
     }
 }
+
+/* introduce our creative atelier */
+.dashboard-header { background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.85)), url('/images/home/atelier.jpeg') center/cover; padding: var(--space-xl) var(--space-md); }
+.dashboard-header > p:last-child { color: var(--color-ivory); }

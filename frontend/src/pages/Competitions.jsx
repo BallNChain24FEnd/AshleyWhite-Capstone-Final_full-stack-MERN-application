@@ -80,7 +80,7 @@ function Competitions() {
     return (
         <section className="section competition-page">
             <div className="container">
-                <header className="competition-header">
+                <header className="competition-header runway-banner">
                     <p className="eyebrow">The Runway</p>
                     <h1>Who Wore It Best?</h1>
 

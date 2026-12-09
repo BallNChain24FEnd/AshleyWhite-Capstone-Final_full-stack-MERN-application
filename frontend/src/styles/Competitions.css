@@ -174,3 +174,8 @@
         font-size: 1.8rem;
     }
 }
+
+/* introduce our runway experience */
+.runway-banner { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.85)), url('/images/home/runway.jpeg') center/cover; padding: var(--space-xl) var(--space-sm); }
+.runway-banner p { color: var(--color-ivory); }
+.comparison-image { object-fit: contain; background: var(--color-black); }

@@ -91,3 +91,6 @@
         letter-spacing: 0.1em;
     }
 }
+
+/* display our shared authentication photograph */
+.auth-page { background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.75)), url('/images/home/authentication.jpeg') center/cover; }
