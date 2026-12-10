@@ -24,6 +24,18 @@ const allowedUpdateFields = [
     "fashionType"
 ];
 
+// Share challenge error handling across CRUD operations.
+const handleChallengeError = (res, error, label, message, validate = false) => {
+    if (validate && error.name === "ValidationError") {
+        return res.status(400).json({
+            message: "Invalid challenge information."
+        });
+    }
+
+    console.error(label, error.name);
+    return res.status(500).json({ message });
+};
+
 // Create a new fashion challenge
 export const createChallenge = async (req, res) => {
     try {
@@ -90,17 +102,7 @@ export const createChallenge = async (req, res) => {
             }
         });
     } catch (error) {
-        if (error.name === "ValidationError") {
-            return res.status(400).json({
-                message: "Invalid challenge information."
-            });
-        }
-
-        console.error("Challenge creation error:", error.name);
-
-        return res.status(500).json({
-            message: "Unable to create challenge."
-        });
+        return handleChallengeError(res, error, "Challenge creation error:", "Unable to create challenge.", true);
     }
 };
 
@@ -143,11 +145,7 @@ export const getChallenges = async (req, res) => {
 
         return res.status(200).json(challenges);
     } catch (error) {
-        console.error("Challenge retrieval error:", error.name);
-
-        return res.status(500).json({
-            message: "Unable to retrieve challenges."
-        });
+        return handleChallengeError(res, error, "Challenge retrieval error:", "Unable to retrieve challenges.");
     }
 };
 
@@ -182,11 +180,7 @@ export const getChallengeById = async (req, res) => {
 
         return res.status(200).json(challenge);
     } catch (error) {
-        console.error("Challenge detail error:", error.name);
-
-        return res.status(500).json({
-            message: "Unable to retrieve challenge."
-        });
+        return handleChallengeError(res, error, "Challenge detail error:", "Unable to retrieve challenge.");
     }
 };
 
@@ -352,17 +346,7 @@ updates.fashionType = body.fashionType;
             challenge: updatedChallenge
         });
     } catch (error) {
-        if (error.name === "ValidationError") {
-            return res.status(400).json({
-                message: "Invalid challenge information."
-            });
-        }
-
-        console.error("Challenge update error:", error.name);
-
-        return res.status(500).json({
-            message: "Unable to update challenge."
-        });
+        return handleChallengeError(res, error, "Challenge update error:", "Unable to update challenge.", true);
     }
 };
 
@@ -433,10 +417,6 @@ export const deleteChallenge = async (req, res) => {
             message: "Challenge deleted successfully."
         });
     } catch (error) {
-        console.error("Challenge deletion error:", error.name);
-
-        return res.status(500).json({
-            message: "Unable to delete challenge."
-        });
+        return handleChallengeError(res, error, "Challenge deletion error:", "Unable to delete challenge.");
     }
 };
