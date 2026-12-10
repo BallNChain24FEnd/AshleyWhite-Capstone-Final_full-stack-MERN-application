@@ -1,15 +1,11 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
-// bring in our routing components
-
-// bring in our authentication hook
-
-// restrict our guest-only routes
-export function GuestRoute() {
+// Share authentication checks across our protected and guest routes.
+function AuthRoute({ guest = false }) {
     const { isAuthenticated, loading } = useAuth();
+    const location = useLocation();
 
-    // wait for our authentication state
     if (loading) {
         return (
             <p className="loading" role="status">
@@ -18,43 +14,21 @@ export function GuestRoute() {
         );
     }
 
-    // redirect authenticated users to their dashboard
-    if (isAuthenticated) {
+    if (guest && isAuthenticated) {
         return <Navigate to="/dashboard" replace />;
+    }
+
+    if (!guest && !isAuthenticated) {
+        return <Navigate to="/login" replace state={{ from: location }} />;
     }
 
     return <Outlet />;
 }
 
-// bring in our routing components
+export function GuestRoute() {
+    return <AuthRoute guest />;
+}
 
-// bring in our authentication hook
-
-// protect our authenticated application routes
 export function ProtectedRoute() {
-    const { isAuthenticated, loading } = useAuth();
-    const location = useLocation();
-
-    // wait for our authentication state
-    if (loading) {
-        return (
-            <p className="loading" role="status">
-                Restoring your session...
-            </p>
-        );
-    }
-
-    // redirect guests to our login page
-    if (!isAuthenticated) {
-        return (
-            <Navigate
-                to="/login"
-                replace
-                state={{ from: location }}
-            />
-        );
-    }
-
-    // display our protected routes
-    return <Outlet />;
+    return <AuthRoute />;
 }
