@@ -17,9 +17,7 @@ export const getCompetitionResults = async (req, res) => {
         const { id } = req.params;
 
         if (!isObjectIdOrHexString(id)) {
-            return res.status(400).json({
-                message: "Invalid competition ID."
-            });
+            return res.status(400).json({ message: "Invalid competition ID." });
         }
 
         // Retrieve an active or closed competition
@@ -29,9 +27,7 @@ export const getCompetitionResults = async (req, res) => {
         }).select("title status votes");
 
         if (!competition) {
-            return res.status(404).json({
-                message: "Competition not found."
-            });
+            return res.status(404).json({ message: "Competition not found." });
         }
 
         // Retrieve published fashion entries
@@ -82,8 +78,6 @@ export const getCompetitionResults = async (req, res) => {
     } catch (error) {
         console.error("Competition results error:", error.message);
 
-        return res.status(500).json({
-            message: "Unable to retrieve competition results."
-        });
+        return res.status(500).json({ message: "Unable to retrieve competition results." });
     }
 };

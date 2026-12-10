@@ -30,17 +30,13 @@ export const getBrands = (req, res) => {
         if (filters.some(value =>
             value !== undefined && typeof value !== "string"
         )) {
-            return res.status(400).json({
-                message: "Invalid brand filter."
-            });
+            return res.status(400).json({ message: "Invalid brand filter." });
         }
 
         // Filter by fashion classification
         if (fashionType !== undefined) {
             if (!validFashionTypes.includes(fashionType)) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion type."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion type." });
             }
 
             if (fashionType !== "All Fashion") {
@@ -53,9 +49,7 @@ export const getBrands = (req, res) => {
         // Filter by featured or honorable mention
         if (category !== undefined) {
             if (!validCategories.includes(category)) {
-                return res.status(400).json({
-                    message: "Please select a valid brand category."
-                });
+                return res.status(400).json({ message: "Please select a valid brand category." });
             }
 
             brands = brands.filter(brand =>
@@ -85,9 +79,7 @@ export const getBrands = (req, res) => {
     } catch (error) {
         console.error("Brand retrieval error:", error.message);
 
-        return res.status(500).json({
-            message: "Unable to retrieve fashion houses."
-        });
+        return res.status(500).json({ message: "Unable to retrieve fashion houses." });
     }
 };
 
@@ -101,9 +93,7 @@ export const getBrandBySlug = (req, res) => {
         );
 
         if (!brand) {
-            return res.status(404).json({
-                message: "Fashion house not found."
-            });
+            return res.status(404).json({ message: "Fashion house not found." });
         }
 
         return res.status(200).json(brand);
@@ -111,8 +101,6 @@ export const getBrandBySlug = (req, res) => {
     } catch (error) {
         console.error("Brand history error:", error.message);
 
-        return res.status(500).json({
-            message: "Unable to retrieve fashion house history."
-        });
+        return res.status(500).json({ message: "Unable to retrieve fashion house history." });
     }
 };

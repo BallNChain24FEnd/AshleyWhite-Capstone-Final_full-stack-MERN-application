@@ -19,9 +19,7 @@ export const registerUser = async (req, res) => {
             !email.trim() ||
             !password
         ) {
-            return res.status(400).json({
-                message: "Username, email, and password are required."
-            });
+            return res.status(400).json({ message: "Username, email, and password are required." });
         }
 
         // Normalize registration information
@@ -32,23 +30,17 @@ export const registerUser = async (req, res) => {
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(normalizedEmail)) {
-            return res.status(400).json({
-                message: "Please enter a valid email address."
-            });
+            return res.status(400).json({ message: "Please enter a valid email address." });
         }
 
         // Validate minimum password length
         if (password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters."
-            });
+            return res.status(400).json({ message: "Password must be at least 8 characters." });
         }
 
         // Enforce bcrypt's maximum password length
         if (Buffer.byteLength(password, "utf8") > 72) {
-            return res.status(400).json({
-                message: "Password must not exceed 72 bytes."
-            });
+            return res.status(400).json({ message: "Password must not exceed 72 bytes." });
         }
 
         // Check for an existing username or email
@@ -60,9 +52,7 @@ export const registerUser = async (req, res) => {
         });
 
         if (existingUser) {
-            return res.status(409).json({
-                message: "Username or email is already registered."
-            });
+            return res.status(409).json({ message: "Username or email is already registered." });
         }
 
         // Create a new user
@@ -85,24 +75,18 @@ export const registerUser = async (req, res) => {
     } catch (error) {
         // Handle duplicate database entries
         if (error.code === 11000) {
-            return res.status(409).json({
-                message: "Username or email is already registered."
-            });
+            return res.status(409).json({ message: "Username or email is already registered." });
         }
 
         // Handle Mongoose validation errors
         if (error.name === "ValidationError") {
-            return res.status(400).json({
-                message: "Invalid registration information."
-            });
+            return res.status(400).json({ message: "Invalid registration information." });
         }
 
         // Handle unexpected registration errors
         console.error("Registration error:", error.name);
 
-        return res.status(500).json({
-            message: "Unable to register user."
-        });
+        return res.status(500).json({ message: "Unable to register user." });
     }
 };
 
@@ -119,16 +103,12 @@ export const loginUser = async (req, res) => {
             !email.trim() ||
             !password
         ) {
-            return res.status(400).json({
-                message: "Email and password are required."
-            });
+            return res.status(400).json({ message: "Email and password are required." });
         }
 
         // Prevent bcrypt password truncation
         if (Buffer.byteLength(password, "utf8") > 72) {
-            return res.status(401).json({
-                message: "Invalid email or password."
-            });
+            return res.status(401).json({ message: "Invalid email or password." });
         }
 
         // Find the user and retrieve the password hash
@@ -138,9 +118,7 @@ export const loginUser = async (req, res) => {
 
         // Reject an unregistered email address
         if (!user) {
-            return res.status(401).json({
-                message: "Invalid email or password."
-            });
+            return res.status(401).json({ message: "Invalid email or password." });
         }
 
         // Compare the submitted password with the stored hash
@@ -149,9 +127,7 @@ export const loginUser = async (req, res) => {
 
         // Reject an incorrect password
         if (!correctPassword) {
-            return res.status(401).json({
-                message: "Invalid email or password."
-            });
+            return res.status(401).json({ message: "Invalid email or password." });
         }
 
         // Generate a signed JWT
@@ -171,9 +147,7 @@ export const loginUser = async (req, res) => {
         // Handle unexpected login errors
         console.error("Login error:", error.name);
 
-        return res.status(500).json({
-            message: "Unable to log in."
-        });
+        return res.status(500).json({ message: "Unable to log in." });
     }
 };
 
@@ -186,9 +160,7 @@ export const getCurrentUser = async (req, res) => {
 
         // Verify that the user still exists
         if (!user) {
-            return res.status(404).json({
-                message: "User not found."
-            });
+            return res.status(404).json({ message: "User not found." });
         }
 
         // Return the authenticated user's profile
@@ -197,8 +169,6 @@ export const getCurrentUser = async (req, res) => {
         // Handle unexpected profile errors
         console.error("Profile error:", error.name);
 
-        return res.status(500).json({
-            message: "Unable to retrieve user profile."
-        });
+        return res.status(500).json({ message: "Unable to retrieve user profile." });
     }
 };

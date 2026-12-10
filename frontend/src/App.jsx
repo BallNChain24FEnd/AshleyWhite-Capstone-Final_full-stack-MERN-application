@@ -3,20 +3,19 @@ import { Competitions, CompetitionDetails } from "./pages/Competitions";
 import { Login, Register } from "./pages/Auth";
 import { BrandDirectory, BrandHistory } from "./pages/Brands";
 // bring in our routing components
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 
 // bring in our application layouts
 import MainLayout from "./layouts/MainLayout";
 
 // bring in our authentication routes
-import { ProtectedRoute, GuestRoute } from "./components/RouteGuards";
+import { ProtectedRoute, GuestRoute } from "./components/AuthForms";
 
 // bring in our application pages
 import Home from "./pages/Home";
 
 import Dashboard from "./pages/Dashboard";
 
-import NotFound from "./pages/NotFound";
 
 // bring in our application styles
 import "./App.css";
@@ -62,3 +61,24 @@ function App() {
 }
 
 export default App;
+
+// bring in Link from React Router
+
+// create our page for invalid URLs
+function NotFound() {
+    return (
+        <section className="welcome">
+            <p className="eyebrow">Error 404</p>
+
+            <h1>Page Not Found</h1>
+
+            <p className="description">
+                The page you are looking for could not be found.
+            </p>
+
+            <Link to="/" className="tagline">
+                Return to Home
+            </Link>
+        </section>
+    );
+}

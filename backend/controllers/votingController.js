@@ -11,30 +11,22 @@ export const castVote = async (req, res) => {
 
         // Validate the competition and fashion entry IDs
         if (!isObjectIdOrHexString(id)) {
-            return res.status(400).json({
-                message: "Invalid competition ID."
-            });
+            return res.status(400).json({ message: "Invalid competition ID." });
         }
 
         if (!isObjectIdOrHexString(fashionEntryId)) {
-            return res.status(400).json({
-                message: "A valid fashion entry ID is required."
-            });
+            return res.status(400).json({ message: "A valid fashion entry ID is required." });
         }
 
         // Find the competition
         const competition = await Challenge.findById(id);
 
         if (!competition || competition.status === "Draft") {
-            return res.status(404).json({
-                message: "Competition not found."
-            });
+            return res.status(404).json({ message: "Competition not found." });
         }
 
         if (competition.status !== "Active") {
-            return res.status(400).json({
-                message: "Voting is only allowed in active competitions."
-            });
+            return res.status(400).json({ message: "Voting is only allowed in active competitions." });
         }
 
         // Verify the selected fashion entry
@@ -45,9 +37,7 @@ export const castVote = async (req, res) => {
         });
 
         if (!fashionEntry) {
-            return res.status(404).json({
-                message: "Published fashion entry not found in this competition."
-            });
+            return res.status(404).json({ message: "Published fashion entry not found in this competition." });
         }
 
         // Record one vote per user
@@ -70,9 +60,7 @@ export const castVote = async (req, res) => {
         );
 
         if (!updatedCompetition) {
-            return res.status(409).json({
-                message: "You have already voted or this competition is no longer active."
-            });
+            return res.status(409).json({ message: "You have already voted or this competition is no longer active." });
         }
 
         return res.status(201).json({
@@ -84,8 +72,6 @@ export const castVote = async (req, res) => {
     } catch (error) {
         console.error("Voting error:", error.message);
 
-        return res.status(500).json({
-            message: "Unable to record vote."
-        });
+        return res.status(500).json({ message: "Unable to record vote." });
     }
 };

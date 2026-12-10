@@ -27,9 +27,7 @@ const allowedUpdateFields = [
 // Share challenge error handling across CRUD operations.
 const handleChallengeError = (res, error, label, message, validate = false) => {
     if (validate && error.name === "ValidationError") {
-        return res.status(400).json({
-            message: "Invalid challenge information."
-        });
+        return res.status(400).json({ message: "Invalid challenge information." });
     }
 
     console.error(label, error.name);
@@ -63,16 +61,12 @@ export const createChallenge = async (req, res) => {
 
         // Validate the challenge category
         if (!validCategories.includes(category)) {
-            return res.status(400).json({
-                message: "Please select a valid challenge category."
-            });
+            return res.status(400).json({ message: "Please select a valid challenge category." });
         }
 
         // Validate the fashion classification
         if (!validFashionTypes.includes(fashionType)) {
-            return res.status(400).json({
-                message: "Please select a valid fashion type."
-            });
+            return res.status(400).json({ message: "Please select a valid fashion type." });
         }
 
         // Create a private challenge for the authenticated user
@@ -119,9 +113,7 @@ export const getChallenges = async (req, res) => {
         // Apply fashion classification filtering
         if (fashionType !== undefined) {
             if (!validFashionTypes.includes(fashionType)) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion type."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion type." });
             }
 
             filter.fashionType = fashionType;
@@ -156,18 +148,14 @@ export const getChallengeById = async (req, res) => {
 
         // Validate the MongoDB ObjectId
         if (!isObjectIdOrHexString(id)) {
-            return res.status(400).json({
-                message: "Invalid challenge ID."
-            });
+            return res.status(400).json({ message: "Invalid challenge ID." });
         }
 
         const challenge = await Challenge.findById(id)
             .select(challengeFields);
 
         if (!challenge) {
-            return res.status(404).json({
-                message: "Challenge not found."
-            });
+            return res.status(404).json({ message: "Challenge not found." });
         }
 
         // Verify challenge ownership
@@ -191,9 +179,7 @@ export const updateChallenge = async (req, res) => {
 
         // Validate the challenge ID
         if (!isObjectIdOrHexString(id)) {
-            return res.status(400).json({
-                message: "Invalid challenge ID."
-            });
+            return res.status(400).json({ message: "Invalid challenge ID." });
         }
 
         // Find the requested challenge
@@ -201,9 +187,7 @@ export const updateChallenge = async (req, res) => {
             .select(challengeFields);
 
         if (!challenge) {
-            return res.status(404).json({
-                message: "Challenge not found."
-            });
+            return res.status(404).json({ message: "Challenge not found." });
         }
 
         // Verify challenge ownership
@@ -216,9 +200,7 @@ export const updateChallenge = async (req, res) => {
 
         // Allow updates only while the challenge is a draft
         if (challenge.status !== "Draft") {
-            return res.status(400).json({
-                message: "Only draft challenges can be updated."
-            });
+            return res.status(400).json({ message: "Only draft challenges can be updated." });
         }
 
         // Validate the update request body
@@ -230,9 +212,7 @@ export const updateChallenge = async (req, res) => {
             Array.isArray(body) ||
             Object.keys(body).length === 0
         ) {
-            return res.status(400).json({
-                message: "Please provide challenge fields to update."
-            });
+            return res.status(400).json({ message: "Please provide challenge fields to update." });
         }
 
         // Reject unauthorized update fields
@@ -243,9 +223,7 @@ export const updateChallenge = async (req, res) => {
         );
 
         if (invalidFields.length > 0) {
-            return res.status(400).json({
-                message: "One or more update fields are not permitted."
-            });
+            return res.status(400).json({ message: "One or more update fields are not permitted." });
         }
 
         // Prepare validated updates
@@ -256,9 +234,7 @@ export const updateChallenge = async (req, res) => {
                 typeof body.title !== "string" ||
                 !body.title.trim()
             ) {
-                return res.status(400).json({
-                    message: "Challenge title is required."
-                });
+                return res.status(400).json({ message: "Challenge title is required." });
             }
 
             updates.title = body.title.trim();
@@ -269,9 +245,7 @@ export const updateChallenge = async (req, res) => {
                 typeof body.description !== "string" ||
                 !body.description.trim()
             ) {
-                return res.status(400).json({
-                    message: "Challenge description is required."
-                });
+                return res.status(400).json({ message: "Challenge description is required." });
             }
 
             updates.description = body.description.trim();
@@ -292,9 +266,7 @@ export const updateChallenge = async (req, res) => {
         // Validate an updated fashion classification
         if (Object.hasOwn(body, "fashionType")) {
             if (!validFashionTypes.includes(body.fashionType)) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion type."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion type." });
             }
 
             // Prevent incompatible classification changes
@@ -357,9 +329,7 @@ export const deleteChallenge = async (req, res) => {
 
         // Validate the challenge ID
         if (!isObjectIdOrHexString(id)) {
-            return res.status(400).json({
-                message: "Invalid challenge ID."
-            });
+            return res.status(400).json({ message: "Invalid challenge ID." });
         }
 
         // Find the requested challenge
@@ -367,9 +337,7 @@ export const deleteChallenge = async (req, res) => {
             .select("owner status");
 
         if (!challenge) {
-            return res.status(404).json({
-                message: "Challenge not found."
-            });
+            return res.status(404).json({ message: "Challenge not found." });
         }
 
         // Verify challenge ownership
@@ -382,9 +350,7 @@ export const deleteChallenge = async (req, res) => {
 
         // Allow deletion only while the challenge is a draft
         if (challenge.status !== "Draft") {
-            return res.status(400).json({
-                message: "Only draft challenges can be deleted."
-            });
+            return res.status(400).json({ message: "Only draft challenges can be deleted." });
         }
 
         // Prevent deletion while associated entries exist
@@ -413,9 +379,7 @@ export const deleteChallenge = async (req, res) => {
             });
         }
 
-        return res.status(200).json({
-            message: "Challenge deleted successfully."
-        });
+        return res.status(200).json({ message: "Challenge deleted successfully." });
     } catch (error) {
         return handleChallengeError(res, error, "Challenge deletion error:", "Unable to delete challenge.");
     }

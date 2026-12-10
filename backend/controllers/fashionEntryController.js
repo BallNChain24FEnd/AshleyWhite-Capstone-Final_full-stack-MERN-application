@@ -53,23 +53,17 @@ export const createFashionEntry = async (req, res) => {
 
         if (![title, description, brandSlug, fashionType, imageUrl]
             .every(isValidString)) {
-            return res.status(400).json({
-                message: "Title, description, fashion house, fashion type, and image URL are required."
-            });
+            return res.status(400).json({ message: "Title, description, fashion house, fashion type, and image URL are required." });
         }
 
         const normalizedBrandSlug = brandSlug.trim().toLowerCase();
 
         if (!validBrandSlugs.includes(normalizedBrandSlug)) {
-            return res.status(400).json({
-                message: "Please select a valid fashion house."
-            });
+            return res.status(400).json({ message: "Please select a valid fashion house." });
         }
 
         if (!validFashionTypes.includes(fashionType)) {
-            return res.status(400).json({
-                message: "Please select a valid fashion type."
-            });
+            return res.status(400).json({ message: "Please select a valid fashion type." });
         }
 
         if (!isCompatibleFashionType(
@@ -114,9 +108,7 @@ export const getFashionEntries = async (req, res) => {
 
         if (fashionType !== undefined) {
             if (!validFashionTypes.includes(fashionType)) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion type."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion type." });
             }
 
             filter.fashionType = fashionType;
@@ -127,9 +119,7 @@ export const getFashionEntries = async (req, res) => {
                 !validBrandSlugs.includes(
                     brandSlug.trim().toLowerCase()
                 )) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion house."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion house." });
             }
 
             filter.brandSlug = brandSlug.trim().toLowerCase();
@@ -166,18 +156,14 @@ export const updateFashionEntry = async (req, res) => {
 
         if (!body || typeof body !== "object" ||
             Array.isArray(body) || !Object.keys(body).length) {
-            return res.status(400).json({
-                message: "Please provide fashion entry fields to update."
-            });
+            return res.status(400).json({ message: "Please provide fashion entry fields to update." });
         }
 
         const updates = {};
 
         for (const field of Object.keys(body)) {
             if (!allowedUpdateFields.includes(field)) {
-                return res.status(400).json({
-                    message: "One or more update fields are not permitted."
-                });
+                return res.status(400).json({ message: "One or more update fields are not permitted." });
             }
 
             if (!isValidString(body[field])) {
@@ -193,9 +179,7 @@ export const updateFashionEntry = async (req, res) => {
             updates.brandSlug = updates.brandSlug.toLowerCase();
 
             if (!validBrandSlugs.includes(updates.brandSlug)) {
-                return res.status(400).json({
-                    message: "Please select a valid fashion house."
-                });
+                return res.status(400).json({ message: "Please select a valid fashion house." });
             }
         }
 
@@ -203,9 +187,7 @@ export const updateFashionEntry = async (req, res) => {
             updates.fashionType ?? fashionEntry.fashionType;
 
         if (!validFashionTypes.includes(fashionType)) {
-            return res.status(400).json({
-                message: "Please select a valid fashion type."
-            });
+            return res.status(400).json({ message: "Please select a valid fashion type." });
         }
 
         if (!isCompatibleFashionType(
@@ -232,9 +214,7 @@ export const updateFashionEntry = async (req, res) => {
             ).select(entryFields);
 
         if (!updatedFashionEntry) {
-            return res.status(409).json({
-                message: "Fashion entry changed before the update could be completed."
-            });
+            return res.status(409).json({ message: "Fashion entry changed before the update could be completed." });
         }
 
         return res.status(200).json({
@@ -260,14 +240,10 @@ export const deleteFashionEntry = async (req, res) => {
             });
 
         if (!deletedFashionEntry) {
-            return res.status(409).json({
-                message: "Fashion entry changed before deletion could be completed."
-            });
+            return res.status(409).json({ message: "Fashion entry changed before deletion could be completed." });
         }
 
-        return res.status(200).json({
-            message: "Fashion entry deleted successfully."
-        });
+        return res.status(200).json({ message: "Fashion entry deleted successfully." });
 
     } catch (error) {
         return handleError(
