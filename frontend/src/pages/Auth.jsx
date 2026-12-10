@@ -7,7 +7,6 @@ import { AuthFormLayout, FormField } from "../components/AuthForms";
 
 // bring in our authentication hook and reusable form components
 
-
 // sign in to our fashion experience
 function Login() {
     const { login } = useAuth();
@@ -115,7 +114,6 @@ export { Login };
 // bring in our React hooks and navigation
 
 // bring in our authentication hook and components
-
 
 // create our registration page
 function Register() {
@@ -252,5 +250,4 @@ function Register() {
     );
 }
 
-// make our registration page available to other files
 export { Register };

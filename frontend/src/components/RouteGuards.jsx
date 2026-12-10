@@ -26,8 +26,6 @@ export function GuestRoute() {
     return <Outlet />;
 }
 
-// make our guest route available to other files
-
 // bring in our routing components
 
 // bring in our authentication hook
@@ -60,5 +58,3 @@ export function ProtectedRoute() {
     // display our protected routes
     return <Outlet />;
 }
-
-// make our protected route available to other files

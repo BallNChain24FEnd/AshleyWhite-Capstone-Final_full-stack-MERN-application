@@ -10,8 +10,6 @@ import useAuth from "../hooks/useAuth";
 
 // bring in our custom hooks and fashion options
 
-
-
 // display our public fashion competitions
 function Competitions() {
     const {
@@ -216,7 +214,6 @@ export { Competitions };
 // bring in our React hook and routing components
 
 // bring in our custom hooks and API service
-
 
 // display our individual fashion competition
 function CompetitionDetails() {

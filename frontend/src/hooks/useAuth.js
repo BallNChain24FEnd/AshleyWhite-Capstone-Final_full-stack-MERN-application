@@ -17,5 +17,4 @@ function useAuth() {
     return context;
 }
 
-// make our authentication hook available to other files
 export default useAuth;

@@ -20,5 +20,4 @@ function NotFound() {
     );
 }
 
-// make our page available to other files
 export default NotFound;

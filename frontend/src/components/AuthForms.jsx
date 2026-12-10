@@ -40,8 +40,6 @@ export function AuthFormLayout({
     );
 }
 
-// make our layout available to other files
-
 // create our reusable form field
 export function FormField({
     label,
@@ -75,5 +73,3 @@ export function FormField({
         </div>
     );
 }
-
-// make our form field available to other files

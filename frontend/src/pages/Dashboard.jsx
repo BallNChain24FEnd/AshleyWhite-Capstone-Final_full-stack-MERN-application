@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
 // bring in our dashboard components and styles
-import DashboardStats from "../components/DashboardStats";
+import { DashboardStats } from "../components/ChallengeCard";
 import ChallengeCard from "../components/ChallengeCard";
 import "../styles/Dashboard.css";
 

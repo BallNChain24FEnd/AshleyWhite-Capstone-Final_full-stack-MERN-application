@@ -6,9 +6,9 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 // create our public application layout
-function MainLayout() {
+function MainLayout({ dashboard = false }) {
     return (
-        <div className="site-layout">
+        <div className={dashboard ? "dashboard-layout" : "site-layout"}>
             <Navbar />
 
             <main className="app">
@@ -20,5 +20,4 @@ function MainLayout() {
     );
 }
 
-// make our layout available to other files
 export default MainLayout;

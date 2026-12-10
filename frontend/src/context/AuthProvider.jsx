@@ -140,5 +140,4 @@ function AuthProvider({ children }) {
     );
 }
 
-// make our provider available to other files
 export default AuthProvider;

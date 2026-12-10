@@ -7,22 +7,14 @@ import { Routes, Route } from "react-router-dom";
 
 // bring in our application layouts
 import MainLayout from "./layouts/MainLayout";
-import DashboardLayout from "./layouts/DashboardLayout";
 
 // bring in our authentication routes
 import { ProtectedRoute, GuestRoute } from "./components/RouteGuards";
 
-
 // bring in our application pages
 import Home from "./pages/Home";
 
-
-
-
-
-
 import Dashboard from "./pages/Dashboard";
-
 
 import NotFound from "./pages/NotFound";
 
@@ -55,7 +47,7 @@ function App() {
 
             {/* our protected personal atelier */}
             <Route element={<ProtectedRoute />}>
-                <Route path="dashboard" element={<DashboardLayout />}>
+                <Route path="dashboard" element={<MainLayout dashboard />}>
                     <Route index element={<Dashboard />} />
                     <Route path="create" element={<CreateChallenge />} />
 

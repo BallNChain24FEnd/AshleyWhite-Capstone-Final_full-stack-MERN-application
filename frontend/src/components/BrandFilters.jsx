@@ -88,5 +88,4 @@ function BrandFilters({
     );
 }
 
-// make our filters available to other files
 export default BrandFilters;

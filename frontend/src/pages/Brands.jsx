@@ -1,6 +1,6 @@
 import { useBrand, useBrands } from "../hooks/useApi";
 import { useState } from "react";
-import BrandCard from "../components/BrandCard";
+import { BrandCard } from "../components/BrandDetails";
 import BrandFilters from "../components/BrandFilters";
 import "../styles/Brands.css";
 import { Link, useParams } from "react-router-dom";
@@ -137,14 +137,11 @@ function BrandDirectory() {
     );
 }
 
-// make our directory available to other files
 export { BrandDirectory };
 
 // bring in our routing components
 
 // bring in our custom hook and components
-
-
 
 // bring in our history page styles
 
@@ -261,5 +258,4 @@ function BrandHistory() {
     );
 }
 
-// make our history page available to other files
 export { BrandHistory };

@@ -67,5 +67,4 @@ const api = {
         request(endpoint, { ...options, method: "DELETE" })
 };
 
-// make our API service available to other files
 export default api;

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 // bring in our homepage components
 import Hero from "../components/Hero";
-import ExperienceCard from "../components/ExperienceCard";
+import { ExperienceCard } from "../components/Hero";
 
 // bring in our homepage content
 import {
@@ -126,5 +126,4 @@ function Home() {
     );
 }
 
-// make our home page available to other files
 export default Home;

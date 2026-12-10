@@ -78,7 +78,6 @@ export { CreateChallenge };
 
 // bring in our hooks, components and API service
 
-
 // manage our individual fashion challenge
 function ManageChallenge() {
     const { id } = useParams();

@@ -47,5 +47,4 @@ function Footer() {
     );
 }
 
-// make our footer available to other files
 export default Footer;

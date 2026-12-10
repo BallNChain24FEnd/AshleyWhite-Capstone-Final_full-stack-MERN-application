@@ -114,5 +114,4 @@ function Navbar() {
     );
 }
 
-// make our navigation available to other files
 export default Navbar;
